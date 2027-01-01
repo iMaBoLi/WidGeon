@@ -1,12 +1,12 @@
 package com.imaboli.widgeon.render
 
 enum class Topic(val title: String) {
-    CLOCK("ساعت"),
-    CALENDAR("تقویم"),
-    TEXT("متن و شعر"),
-    SHAPE("اشکال"),
-    BATTERY("باتری"),
-    COUNTDOWN("روزشمار"),
+    CLOCK("Clock"),
+    CALENDAR("Calendar"),
+    TEXT("Quotes"),
+    SHAPE("Shapes"),
+    BATTERY("Battery"),
+    COUNTDOWN("Countdown"),
 }
 
 class Design(val id: String, val title: String, val topic: Topic, val draw: Scene.() -> Unit)

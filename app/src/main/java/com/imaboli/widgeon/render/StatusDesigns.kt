@@ -11,18 +11,18 @@ private fun countdown(id: String, title: String, draw: Scene.() -> Unit) = Desig
 
 private val Scene.level get() = data.battery / 100f
 private val Scene.levelColor get() = if (data.battery <= 20 && !data.charging) 0xFFE5484D.toInt() else accent
-private val Scene.batteryLabel get() = if (data.charging) "در حال شارژ" else "باتری"
-private val Scene.percent get() = num(data.battery) + "٪"
+private val Scene.batteryLabel get() = if (data.charging) "Charging" else "Battery"
+private val Scene.percent get() = num(data.battery) + "%"
 
 val batteryDesigns: List<Design> = listOf(
-    battery("ring", "حلقه") {
+    battery("ring", "Ring") {
         val r = u * 0.43f
         circle(cx, cy, r, stroke(alpha(ink, 0.13f), u * 0.08f))
         arc(cx, cy, r, -90f, 360f * level, stroke(levelColor, u * 0.08f))
         text(percent, cx, cy - r * 0.08f, r * 0.56f, ink, r * 1.3f)
         text(batteryLabel, cx, cy + r * 0.44f, r * 0.2f, soft, r * 1.2f)
     },
-    battery("cell", "باتری کلاسیک") {
+    battery("cell", "Classic cell") {
         val bw = w * 0.7f
         val bh = min(h * 0.4f, bw * 0.52f)
         val left = cx - bw / 2
@@ -32,12 +32,12 @@ val batteryDesigns: List<Design> = listOf(
         box(left + pad, cy - bh / 2 + pad, left + pad + (bw - pad * 2) * level, cy + bh / 2 - pad, bh * 0.12f, fill(levelColor))
         text("$batteryLabel $percent", cx, cy + bh / 2 + h * 0.14f, u * 0.12f, ink)
     },
-    battery("big", "عدد بزرگ") {
+    battery("big", "Big number") {
         canvas.drawRect(0f, h * (1f - level), w, h, fill(alpha(levelColor, 0.35f)))
         text(percent, cx, h * 0.46f, u * 0.4f, ink, maxHeight = h * 0.4f)
         text(batteryLabel, cx, h * 0.78f, u * 0.11f, soft)
     },
-    battery("steps", "پله‌ای") {
+    battery("steps", "Steps") {
         val count = 10
         val step = w * 0.86f / count
         for (i in 0 until count) {
@@ -69,24 +69,26 @@ private fun epochDay(c: Calendar): Long {
     return local.floorDiv(86_400_000L)
 }
 
-private val Scene.occasion get() = style.text.ifBlank { "تا نوروز" }
+private val Scene.dayWord get() = if (daysLeft == 1) "day" else "days"
+
+private val Scene.occasion get() = style.text.ifBlank { "until Nowruz" }
 
 val countdownDesigns: List<Design> = listOf(
-    countdown("big", "روزشمار بزرگ") {
+    countdown("big", "Big countdown") {
         text(num(daysLeft), cx, h * 0.4f, u * 0.48f, accent, maxHeight = h * 0.42f)
-        text("روز $occasion", cx, h * 0.77f, u * 0.13f, ink)
+        text("$dayWord $occasion", cx, h * 0.77f, u * 0.13f, ink)
     },
-    countdown("ring", "حلقه شمارش") {
+    countdown("ring", "Countdown ring") {
         val r = u * 0.43f
         circle(cx, cy, r, stroke(alpha(ink, 0.13f), u * 0.05f))
         arc(cx, cy, r, -90f, 360f * (1f - min(daysLeft, 365) / 365f), stroke(accent, u * 0.05f))
         text(num(daysLeft), cx, cy - r * 0.14f, r * 0.7f, ink, r * 1.3f, r * 0.6f)
         text(occasion, cx, cy + r * 0.44f, r * 0.2f, soft, r * 1.3f)
     },
-    countdown("ticket", "بلیت روز") {
+    countdown("ticket", "Day ticket") {
         box(w * 0.08f, h * 0.1f, w * 0.92f, h * 0.9f, u * 0.08f, stroke(accent, u * 0.018f))
         text(occasion, cx, h * 0.27f, u * 0.11f, ink, w * 0.72f)
         for (i in 0..12) circle(w * (0.14f + i * 0.06f), h * 0.43f, u * 0.008f, fill(soft))
-        text("${num(daysLeft)} روز", cx, h * 0.66f, u * 0.24f, accent, w * 0.72f, h * 0.24f)
+        text("${num(daysLeft)} $dayWord", cx, h * 0.66f, u * 0.24f, accent, w * 0.72f, h * 0.24f)
     },
 )

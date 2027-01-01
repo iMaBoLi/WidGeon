@@ -25,13 +25,13 @@ private val Scene.yearProgress: Float
     }
 
 val calendarDesigns: List<Design> = listOf(
-    cal("page", "برگه تقویم") {
+    cal("page", "Calendar page") {
         canvas.drawRect(0f, 0f, w, h * 0.27f, fill(accent))
         text(monthName, cx, h * 0.14f, u * 0.13f, palette.start)
         text(num(dayOfMonth), cx, h * 0.55f, u * 0.44f, ink, maxHeight = h * 0.36f)
         text(weekday, cx, h * 0.85f, u * 0.11f, soft)
     },
-    cal("month", "ماه کامل") {
+    cal("month", "Full month") {
         // Column 0 is the first day of the week: Saturday (Jalali) or Sunday (Gregorian).
         val first = data.now.clone() as Calendar
         first.add(Calendar.DAY_OF_MONTH, 1 - dayOfMonth)
@@ -44,9 +44,7 @@ val calendarDesigns: List<Design> = listOf(
         for (day in 1..monthDays) {
             val slot = offset + day - 1
             val column = slot % 7
-            // Persian calendars read right to left.
-            val visual = if (style.jalali) 6 - column else column
-            val x = w * 0.04f + (visual + 0.5f) * cellW
+            val x = w * 0.04f + (column + 0.5f) * cellW
             val y = h * 0.22f + (slot / 7 + 0.5f) * cellH
             val today = day == dayOfMonth
             if (today) circle(x, y, min(cellW, cellH) * 0.48f, fill(accent))
@@ -55,39 +53,38 @@ val calendarDesigns: List<Design> = listOf(
             text(num(day), x, y, min(cellW, cellH) * 0.52f, color, cellW * 0.8f)
         }
     },
-    cal("big", "روز بزرگ") {
+    cal("big", "Big day") {
         text(num(dayOfMonth), cx, h * 0.46f, h * 0.9f, alpha(accent, 0.28f), maxHeight = h * 0.86f)
         text(weekday, cx, h * 0.4f, u * 0.24f, ink)
         text("$monthName ${num(year)}", cx, h * 0.68f, u * 0.11f, soft)
     },
-    cal("week", "هفته") {
+    cal("week", "Week") {
         val dow = data.now.get(Calendar.DAY_OF_WEEK)
         val today = if (style.jalali) dow % 7 else dow - 1
         val cell = w * 0.94f / 7f
-        val letters = if (style.jalali) listOf("ش", "ی", "د", "س", "چ", "پ", "ج") else listOf("S", "M", "T", "W", "T", "F", "S")
+        val letters = if (style.jalali) listOf("S", "S", "M", "T", "W", "T", "F") else listOf("S", "M", "T", "W", "T", "F", "S")
         text(dateLine, cx, h * 0.24f, u * 0.14f, ink)
         for (i in 0 until 7) {
-            val visual = if (style.jalali) 6 - i else i
-            val x = w * 0.03f + (visual + 0.5f) * cell
+            val x = w * 0.03f + (i + 0.5f) * cell
             box(x - cell * 0.42f, h * 0.46f, x + cell * 0.42f, h * 0.84f, cell * 0.4f, fill(if (i == today) accent else alpha(ink, 0.1f)))
             text(letters[i], x, h * 0.65f, min(cell * 0.5f, h * 0.18f), if (i == today) palette.start else ink, cell * 0.7f)
         }
     },
-    cal("year", "پیشرفت سال") {
+    cal("year", "Year progress") {
         val percent = (yearProgress * 100).toInt()
-        text("${num(percent)}٪ از سال ${num(year)} گذشت", cx, h * 0.18f, u * 0.1f, ink)
+        text("${num(percent)}% of ${num(year)} done", cx, h * 0.18f, u * 0.1f, ink)
         val columns = 13
         val rows = 4
         val cell = min(w * 0.9f / columns, h * 0.6f / rows)
         val done = (yearProgress * columns * rows).toInt()
         for (i in 0 until columns * rows) {
-            val column = columns - 1 - i % columns
+            val column = i % columns
             val x = cx + (column - (columns - 1) / 2f) * cell
             val y = h * 0.6f + (i / columns - (rows - 1) / 2f) * cell
             circle(x, y, cell * 0.34f, fill(if (i < done) accent else alpha(soft, 0.25f)))
         }
     },
-    cal("ring", "حلقه ماه") {
+    cal("ring", "Month ring") {
         val r = u * 0.44f
         circle(cx, cy, r, stroke(alpha(ink, 0.13f), u * 0.055f))
         arc(cx, cy, r, -90f, 360f * dayOfMonth / monthDays, stroke(accent, u * 0.055f))

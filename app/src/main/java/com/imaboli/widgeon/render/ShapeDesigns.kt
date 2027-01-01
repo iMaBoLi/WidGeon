@@ -19,13 +19,13 @@ private fun Scene.wave(base: Float, amplitude: Float, phase: Float, color: Int) 
 }
 
 val shapeDesigns: List<Design> = listOf(
-    shape("waves", "موج") {
+    shape("waves", "Waves") {
         wave(0.62f, 0.08f, 0f, alpha(soft, 0.35f))
         wave(0.70f, 0.07f, 2f, alpha(accent, 0.6f))
         wave(0.80f, 0.05f, 4f, accent)
         text(caption, cx, h * 0.32f, u * 0.2f, ink)
     },
-    shape("star", "شمسه") {
+    shape("star", "Star") {
         // Two overlapping squares make the eight-pointed star of Persian tilework.
         val r = u * 0.44f
         listOf(0f, 45f).forEach { turn ->
@@ -37,7 +37,7 @@ val shapeDesigns: List<Design> = listOf(
         circle(cx, cy, r * 0.56f, stroke(soft, u * 0.01f))
         text(caption, cx, cy, r * 0.3f, ink, r * 0.9f)
     },
-    shape("sunset", "طلوع") {
+    shape("sunset", "Sunrise") {
         val horizon = h * 0.64f
         canvas.save()
         canvas.clipRect(0f, 0f, w, horizon)
@@ -49,13 +49,13 @@ val shapeDesigns: List<Design> = listOf(
         }
         text(caption, cx, h * 0.18f, u * 0.13f, ink)
     },
-    shape("blobs", "حباب رنگی") {
+    shape("blobs", "Color blobs") {
         circle(w * 0.18f, h * 0.22f, u * 0.38f, fill(alpha(accent, 0.55f)))
         circle(w * 0.86f, h * 0.72f, u * 0.46f, fill(alpha(soft, 0.35f)))
         circle(w * 0.7f, h * 0.12f, u * 0.14f, fill(alpha(ink, 0.22f)))
         text(caption, cx, cy, u * 0.22f, ink)
     },
-    shape("heart", "قلب") {
+    shape("heart", "Heart") {
         val s = u * 0.4f
         val path = Path()
         path.moveTo(cx, cy + s)
@@ -64,14 +64,14 @@ val shapeDesigns: List<Design> = listOf(
         canvas.drawPath(path, fill(accent))
         text(caption, cx, cy - s * 0.02f, s * 0.38f, palette.start, s * 1.3f)
     },
-    shape("frame", "قاب") {
+    shape("frame", "Frame") {
         for (i in 0..2) {
             val inset = u * (0.06f + i * 0.045f)
             box(inset, inset, w - inset, h - inset, u * (0.12f - i * 0.03f), stroke(alpha(accent, 1f - i * 0.3f), u * 0.012f))
         }
         text(caption, cx, cy, u * 0.18f, ink, w * 0.62f)
     },
-    shape("tiles", "کاشی") {
+    shape("tiles", "Tiles") {
         val cell = u / 4f
         var row = 0
         var y = 0f

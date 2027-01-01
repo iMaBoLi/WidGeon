@@ -44,33 +44,33 @@ private val Scene.digitValues
     get() = listOf(hourShown / 10, hourShown % 10, minute / 10, minute % 10)
 
 val clockDesigns: List<Design> = listOf(
-    clock("stack", "پشته‌ای") {
+    clock("stack", "Stacked") {
         text(hh, cx, h * 0.3f, u * 0.48f, ink, maxHeight = h * 0.36f)
         text(mm, cx, h * 0.7f, u * 0.48f, accent, maxHeight = h * 0.36f)
     },
-    clock("line", "یک خطی") {
+    clock("line", "One line") {
         text(time, cx, h * 0.43f, h * 0.5f, ink, maxHeight = h * 0.5f)
         text(dateLine, cx, h * 0.8f, u * 0.1f, soft)
     },
-    clock("analog", "عقربه‌ای ساده") {
+    clock("analog", "Simple analog") {
         val r = u * 0.46f
         for (i in 0 until 12) ray(cx, cy, r * 0.86f, r * 0.96f, i * 30f, stroke(if (i % 3 == 0) accent else soft, r * 0.035f))
         hands(r)
     },
-    clock("numbers", "عقربه‌ای عددی") {
+    clock("numbers", "Numbered analog") {
         val r = u * 0.48f
         circle(cx, cy, r * 0.96f, stroke(alpha(soft, 0.5f), r * 0.02f))
         dialNumbers((1..12).map { num(it) }, r)
         hands(r * 0.85f)
     },
-    clock("roman", "رومی") {
+    clock("roman", "Roman") {
         val r = u * 0.48f
         circle(cx, cy, r * 0.97f, stroke(accent, r * 0.03f))
         circle(cx, cy, r * 0.6f, stroke(alpha(soft, 0.4f), r * 0.012f))
         dialNumbers(listOf("I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"), r)
         hands(r * 0.8f, ink, ink)
     },
-    clock("dots", "نقطه‌چین") {
+    clock("dots", "Dotted") {
         val r = u * 0.45f
         for (i in 0 until 60) {
             val (x, y) = polar(cx, cy, r, i * 6f)
@@ -78,7 +78,7 @@ val clockDesigns: List<Design> = listOf(
         }
         text(time, cx, cy, r * 0.5f, ink, r * 1.5f)
     },
-    clock("rings", "حلقه‌ها") {
+    clock("rings", "Rings") {
         val r = u * 0.43f
         circle(cx, cy, r, stroke(alpha(ink, 0.14f), u * 0.06f))
         circle(cx, cy, r * 0.74f, stroke(alpha(ink, 0.14f), u * 0.06f))
@@ -86,12 +86,12 @@ val clockDesigns: List<Design> = listOf(
         arc(cx, cy, r * 0.74f, -90f, hourAngle, stroke(soft, u * 0.06f))
         text(time, cx, cy, r * 0.38f, ink, r * 1.05f)
     },
-    clock("words", "به حروف") {
+    clock("words", "In words") {
         val (hourWord, minuteWord) = englishTimeInWords(hour24, minute)
         text(hourWord, cx, h * 0.38f, u * 0.34f, accent, maxHeight = h * 0.42f)
         text(minuteWord, cx, h * 0.74f, u * 0.14f, ink)
     },
-    clock("flip", "ورقی") {
+    clock("flip", "Flip") {
         val gap = w * 0.04f
         val cardW = (w * 0.9f - gap) / 2f
         val cardH = min(h * 0.72f, cardW * 1.25f)
@@ -102,7 +102,7 @@ val clockDesigns: List<Design> = listOf(
             canvas.drawLine(left, cy, left + cardW, cy, stroke(palette.start, cardH * 0.018f))
         }
     },
-    clock("binary", "دودویی") {
+    clock("binary", "Binary") {
         val step = min(w / 5f, h / 5f)
         digitValues.forEachIndexed { column, digit ->
             val x = cx + (column - 1.5f) * step + if (column > 1) step * 0.2f else -step * 0.2f
@@ -112,26 +112,26 @@ val clockDesigns: List<Design> = listOf(
             }
         }
     },
-    clock("neon", "نئونی") {
+    clock("neon", "Neon") {
         val size = u * 0.4f
         text(time, cx, cy, size, accent, maxHeight = h * 0.6f) {
             maskFilter = BlurMaskFilter(size * 0.16f, BlurMaskFilter.Blur.NORMAL)
         }
         text(time, cx, cy, size, ink, maxHeight = h * 0.6f)
     },
-    clock("outline", "توخالی") {
+    clock("outline", "Outline") {
         text(hh, cx, h * 0.3f, u * 0.5f, ink, maxHeight = h * 0.36f) {
             style = Paint.Style.STROKE
             strokeWidth = textSize * 0.025f
         }
         text(mm, cx, h * 0.7f, u * 0.5f, accent, maxHeight = h * 0.36f)
     },
-    clock("split", "دو نیمه") {
+    clock("split", "Split") {
         canvas.drawRect(0f, cy, w, h, fill(accent))
         text(hh, cx, h * 0.27f, u * 0.4f, accent, maxHeight = h * 0.34f)
         text(mm, cx, h * 0.73f, u * 0.4f, palette.start, maxHeight = h * 0.34f)
     },
-    clock("matrix", "ماتریس نقطه‌ای") {
+    clock("matrix", "Dot matrix") {
         val cell = min(w * 0.92f / 25f, h * 0.7f / 7f)
         var x = cx - cell * 12.5f
         val top = cy - cell * 3.5f
@@ -148,7 +148,7 @@ val clockDesigns: List<Design> = listOf(
             }
         }
     },
-    clock("segment", "هفت‌قطعه‌ای") {
+    clock("segment", "Seven segment") {
         val dw = min(w * 0.92f / 4.9f, h * 0.62f / 1.8f)
         val dh = dw * 1.8f
         val t = dw * 0.14f
@@ -175,7 +175,7 @@ val clockDesigns: List<Design> = listOf(
             }
         }
     },
-    clock("sunpath", "مسیر خورشید") {
+    clock("sunpath", "Sun path") {
         val r = min(w * 0.42f, h * 0.55f)
         val base = h * 0.68f
         val day = (hour24 * 60 + minute) / 1440f
@@ -186,7 +186,7 @@ val clockDesigns: List<Design> = listOf(
         text(time, cx, base - r * 0.36f, r * 0.42f, ink, r * 1.4f)
         text(dateLine, cx, h * 0.84f, u * 0.09f, soft)
     },
-    clock("bubbles", "حبابی") {
+    clock("bubbles", "Bubbles") {
         val r = min(w * 0.22f, h * 0.22f)
         val values = digitValues
         listOf(-1f to -1f, 1f to -1f, -1f to 1f, 1f to 1f).forEachIndexed { i, (dx, dy) ->
@@ -196,7 +196,7 @@ val clockDesigns: List<Design> = listOf(
             text(num(values[i]), x, y, r * 1.25f, if (i < 2) palette.start else ink, r * 1.4f, r * 1.2f)
         }
     },
-    clock("bars", "ستونی") {
+    clock("bars", "Bars") {
         val barW = w * 0.2f
         val top = h * 0.1f
         val bottom = h * 0.74f
@@ -207,18 +207,18 @@ val clockDesigns: List<Design> = listOf(
             text(label, x, h * 0.86f, u * 0.14f, ink, barW * 1.4f)
         }
     },
-    clock("giant", "غول‌پیکر") {
+    clock("giant", "Giant") {
         text(hh, w * 0.38f, h * 0.45f, h * 0.9f, alpha(accent, 0.95f), w * 0.72f, h * 0.8f)
         text(mm, w * 0.76f, h * 0.74f, u * 0.28f, ink, w * 0.38f, h * 0.24f)
     },
-    clock("pill", "کپسولی") {
+    clock("pill", "Capsules") {
         val ph = min(h * 0.46f, w * 0.36f)
         box(w * 0.06f, cy - ph / 2, cx - w * 0.01f, cy + ph / 2, ph / 2, fill(accent))
         box(cx + w * 0.01f, cy - ph / 2, w * 0.94f, cy + ph / 2, ph / 2, stroke(accent, ph * 0.04f))
         text(hh, w * 0.275f, cy, ph * 0.56f, palette.start, w * 0.3f, ph * 0.6f)
         text(mm, w * 0.725f, cy, ph * 0.56f, ink, w * 0.3f, ph * 0.6f)
     },
-    clock("radar", "رادار") {
+    clock("radar", "Radar") {
         val r = u * 0.47f
         for (i in 1..3) circle(cx, cy, r * i / 3f, stroke(alpha(accent, 0.28f), u * 0.008f))
         for (i in 0 until 8) ray(cx, cy, 0f, r, i * 45f, stroke(alpha(accent, 0.18f), u * 0.006f))
@@ -227,7 +227,7 @@ val clockDesigns: List<Design> = listOf(
         circle(hx, hy, u * 0.04f, fill(ink))
         text(time, cx, cy + r * 0.45f, r * 0.24f, ink, r)
     },
-    clock("orbit", "مداری") {
+    clock("orbit", "Orbit") {
         val r = u * 0.43f
         circle(cx, cy, r, stroke(alpha(soft, 0.3f), u * 0.01f))
         circle(cx, cy, r * 0.64f, stroke(alpha(soft, 0.3f), u * 0.01f))
@@ -238,17 +238,17 @@ val clockDesigns: List<Design> = listOf(
         circle(cx, cy, u * 0.13f, fill(alpha(accent, 0.22f)))
         text(hh, cx, cy, u * 0.14f, ink, u * 0.2f)
     },
-    clock("echo", "پژواک") {
+    clock("echo", "Echo") {
         for (i in 4 downTo 1) {
             text(time, cx, cy - i * u * 0.065f, u * 0.38f, alpha(accent, 0.62f - i * 0.12f), maxHeight = h * 0.4f)
         }
         text(time, cx, cy, u * 0.38f, ink, maxHeight = h * 0.4f)
     },
-    clock("gradient", "رنگین‌کمان") {
+    clock("gradient", "Gradient") {
         val gradient = LinearGradient(0f, h * 0.2f, w, h * 0.8f, intArrayOf(accent, soft, ink), null, Shader.TileMode.CLAMP)
         text(time, cx, cy, h * 0.6f, ink, w * 0.9f, h * 0.6f) { shader = gradient }
     },
-    clock("agenda", "ساعت و تاریخ") {
+    clock("agenda", "Time and date") {
         if (wide) {
             text(time, w * 0.31f, cy, h * 0.46f, ink, w * 0.52f)
             canvas.drawLine(w * 0.62f, h * 0.24f, w * 0.62f, h * 0.76f, stroke(accent, h * 0.025f))
@@ -260,7 +260,7 @@ val clockDesigns: List<Design> = listOf(
             text("${num(dayOfMonth)} $monthName ${num(year)}", cx, h * 0.8f, u * 0.09f, soft)
         }
     },
-    clock("seconds", "تیک‌تاک") {
+    clock("seconds", "Tick tock") {
         val count = 30
         for (i in 0 until count) {
             val x = w * 0.07f + i * (w * 0.86f / (count - 1))
@@ -269,17 +269,17 @@ val clockDesigns: List<Design> = listOf(
         }
         text(time, cx, h * 0.42f, h * 0.44f, ink, maxHeight = h * 0.44f)
     },
-    clock("noon", "صبح و شب") {
+    clock("noon", "Day and night") {
         val isDay = data.now.get(Calendar.HOUR_OF_DAY) in 6..17
         val r = u * 0.15f
         circle(cx, h * 0.24f, r, fill(accent))
         if (!isDay) circle(cx + r * 0.55f, h * 0.24f - r * 0.35f, r * 0.85f, fill(palette.start))
         text(time, cx, h * 0.57f, u * 0.32f, ink, maxHeight = h * 0.3f)
         val greeting = when (hour24) {
-            in 5..11 -> "صبح بخیر"
-            in 12..16 -> "ظهر بخیر"
-            in 17..19 -> "عصر بخیر"
-            else -> "شب بخیر"
+            in 5..11 -> "Good morning"
+            in 12..16 -> "Good afternoon"
+            in 17..19 -> "Good evening"
+            else -> "Good night"
         }
         text(greeting, cx, h * 0.83f, u * 0.11f, soft)
     },

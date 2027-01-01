@@ -3,13 +3,13 @@ package com.imaboli.widgeon.render
 import org.json.JSONObject
 
 enum class BackShape(val title: String) {
-    ROUNDED("گوشه گرد"),
-    SQUARE("تیز"),
-    PILL("کپسول"),
-    CIRCLE("دایره"),
-    LEAF("برگ"),
-    TICKET("بلیت"),
-    NONE("بدون زمینه"),
+    ROUNDED("Rounded"),
+    SQUARE("Sharp"),
+    PILL("Pill"),
+    CIRCLE("Circle"),
+    LEAF("Leaf"),
+    TICKET("Ticket"),
+    NONE("No background"),
 }
 
 /** Everything the user can customise on one widget. */
@@ -19,9 +19,9 @@ data class WidgetStyle(
     val fontId: String = "vazirmatn",
     val shape: BackShape = BackShape.ROUNDED,
     val opacity: Float = 1f,
-    val persianDigits: Boolean = true,
+    val persianDigits: Boolean = false,
     val use24h: Boolean = true,
-    val jalali: Boolean = true,
+    val jalali: Boolean = false,
     val text: String = "",
     val targetMillis: Long = 0L,
 ) {
@@ -47,9 +47,9 @@ data class WidgetStyle(
                 fontId = o.optString("font", "vazirmatn"),
                 shape = BackShape.valueOf(o.optString("shape", BackShape.ROUNDED.name)),
                 opacity = o.optDouble("opacity", 1.0).toFloat(),
-                persianDigits = o.optBoolean("faDigits", true),
+                persianDigits = o.optBoolean("faDigits", false),
                 use24h = o.optBoolean("h24", true),
-                jalali = o.optBoolean("jalali", true),
+                jalali = o.optBoolean("jalali", false),
                 text = o.optString("text", ""),
                 targetMillis = o.optLong("target", 0L),
             )
