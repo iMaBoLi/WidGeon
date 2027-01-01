@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/hero.svg" alt="Widgeon: one clock widget cycling through different fonts, colors and layouts" width="100%">
+<img src="docs/hero.svg" alt="WidGeon: one clock widget cycling through different fonts, colors and layouts" width="100%">
 
 [![Windows builder](https://img.shields.io/badge/Windows_builder-0.1.0-F4C55C?style=for-the-badge&labelColor=0B2027)](https://github.com/iMaBoLi/WidGeon/releases/latest)
 ![Android 6.0+](https://img.shields.io/badge/Android-6.0%2B-1F8A70?style=for-the-badge&labelColor=0B2027)
