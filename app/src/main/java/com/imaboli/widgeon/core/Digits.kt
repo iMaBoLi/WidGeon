@@ -1,28 +1,26 @@
 package com.imaboli.widgeon.core
 
 fun String.localizeDigits(persian: Boolean): String =
-    if (!persian) this else map { if (it in '0'..'9') '۰' + (it - '0') else it }.joinToString("")
+    if (!persian) this else map { if (it in '0'..'9') '\u06F0' + (it - '0') else it }.joinToString("")
 
 private val ones = listOf(
-    "دوازده", "یک", "دو", "سه", "چهار", "پنج", "شش", "هفت", "هشت", "نه", "ده", "یازده",
-    "دوازده", "سیزده", "چهارده", "پانزده", "شانزده", "هفده", "هجده", "نوزده",
+    "Twelve", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven",
+    "Twelve", "Thirteen", "Fourteen", "Fifteen", "Sixteen", "Seventeen", "Eighteen", "Nineteen",
 )
-private val tens = listOf("", "", "بیست", "سی", "چهل", "پنجاه")
+private val tens = listOf("", "", "Twenty", "Thirty", "Forty", "Fifty")
 
-private fun persianNumber(n: Int): String = when {
+private fun englishNumber(n: Int): String = when {
     n < 20 -> ones[n]
     n % 10 == 0 -> tens[n / 10]
-    else -> tens[n / 10] + " و " + ones[n % 10]
+    else -> tens[n / 10] + " " + ones[n % 10].lowercase()
 }
 
-/** The time written out in Persian, as two lines: hour and minute. */
-fun persianTimeInWords(hour: Int, minute: Int): Pair<String, String> {
-    val hourWord = ones[hour % 12]
-    val minuteWord = when (minute) {
-        0 -> "تمام"
-        15 -> "و ربع"
-        30 -> "و نیم"
-        else -> "و " + persianNumber(minute) + " دقیقه"
+/** The time written out in English, as two lines: hour and minute. */
+fun englishTimeInWords(hour: Int, minute: Int): Pair<String, String> {
+    val minuteWords = when {
+        minute == 0 -> "o'clock"
+        minute < 10 -> "oh " + englishNumber(minute).lowercase()
+        else -> englishNumber(minute).lowercase()
     }
-    return hourWord to minuteWord
+    return ones[hour % 12] to minuteWords
 }

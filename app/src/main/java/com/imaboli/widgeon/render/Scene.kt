@@ -53,14 +53,9 @@ class Scene(
         get() = if (style.jalali) {
             PersianCalendar.monthNames[jalaliDate.month - 1]
         } else {
-            PersianCalendar.gregorianMonthName(data.now.get(Calendar.MONTH), style.persianDigits)
+            PersianCalendar.gregorianMonthName(data.now.get(Calendar.MONTH))
         }
-    val weekday: String
-        get() {
-            val index = data.now.get(Calendar.DAY_OF_WEEK) - 1
-            val english = listOf("Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday")
-            return if (style.jalali || style.persianDigits) PersianCalendar.weekdayNames[index] else english[index]
-        }
+    val weekday: String get() = PersianCalendar.weekdayNames[data.now.get(Calendar.DAY_OF_WEEK) - 1]
     val dateLine: String get() = "$weekday ${num(dayOfMonth)} $monthName"
 
     fun num(value: Any): String = value.toString().localizeDigits(style.persianDigits)

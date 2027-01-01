@@ -4,7 +4,7 @@ import android.graphics.BlurMaskFilter
 import android.graphics.LinearGradient
 import android.graphics.Paint
 import android.graphics.Shader
-import com.imaboli.widgeon.core.persianTimeInWords
+import com.imaboli.widgeon.core.englishTimeInWords
 import java.util.Calendar
 import kotlin.math.min
 
@@ -87,7 +87,7 @@ val clockDesigns: List<Design> = listOf(
         text(time, cx, cy, r * 0.38f, ink, r * 1.05f)
     },
     clock("words", "به حروف") {
-        val (hourWord, minuteWord) = persianTimeInWords(hour24, minute)
+        val (hourWord, minuteWord) = englishTimeInWords(hour24, minute)
         text(hourWord, cx, h * 0.38f, u * 0.34f, accent, maxHeight = h * 0.42f)
         text(minuteWord, cx, h * 0.74f, u * 0.14f, ink)
     },

@@ -8,13 +8,13 @@ data class JalaliDate(val year: Int, val month: Int, val day: Int)
 /** Gregorian to Solar Hijri conversion (arithmetic algorithm, valid for the modern era). */
 object PersianCalendar {
     val monthNames = listOf(
-        "فروردین", "اردیبهشت", "خرداد", "تیر", "مرداد", "شهریور",
-        "مهر", "آبان", "آذر", "دی", "بهمن", "اسفند",
+        "Farvardin", "Ordibehesht", "Khordad", "Tir", "Mordad", "Shahrivar",
+        "Mehr", "Aban", "Azar", "Dey", "Bahman", "Esfand",
     )
 
     /** Indexed by Calendar.DAY_OF_WEEK - 1, so Sunday comes first. */
     val weekdayNames = listOf(
-        "یکشنبه", "دوشنبه", "سه‌شنبه", "چهارشنبه", "پنجشنبه", "جمعه", "شنبه",
+        "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday",
     )
 
     private val daysBeforeMonth = intArrayOf(0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334)
@@ -50,17 +50,10 @@ object PersianCalendar {
         return if (from(probe).month == 12) 30 else 29
     }
 
-    fun gregorianMonthName(month: Int, persian: Boolean): String {
-        val fa = listOf(
-            "ژانویه", "فوریه", "مارس", "آوریل", "مه", "ژوئن",
-            "ژوئیه", "اوت", "سپتامبر", "اکتبر", "نوامبر", "دسامبر",
-        )
-        val en = listOf(
-            "January", "February", "March", "April", "May", "June",
-            "July", "August", "September", "October", "November", "December",
-        )
-        return (if (persian) fa else en)[month]
-    }
+    fun gregorianMonthName(month: Int): String = listOf(
+        "January", "February", "March", "April", "May", "June",
+        "July", "August", "September", "October", "November", "December",
+    )[month]
 
     fun today(): Calendar = GregorianCalendar.getInstance()
 }
