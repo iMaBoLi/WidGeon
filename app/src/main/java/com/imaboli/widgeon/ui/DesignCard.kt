@@ -23,7 +23,7 @@ import com.imaboli.widgeon.render.Design
 import com.imaboli.widgeon.widget.WidgetSize
 
 /** The little wallpaper a widget sits on: a soft glow in the category colour over a dot grid. */
-private fun Modifier.stage(color: Color, dot: Color): Modifier = clip(TileShape)
+internal fun Modifier.stage(color: Color, dot: Color): Modifier = clip(TileShape)
     .background(Brush.linearGradient(listOf(color.copy(alpha = 0.34f), color.copy(alpha = 0.06f))))
     .drawBehind {
         val step = 14.dp.toPx()
