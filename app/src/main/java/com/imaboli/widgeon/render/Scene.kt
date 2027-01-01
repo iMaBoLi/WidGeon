@@ -16,7 +16,12 @@ import kotlin.math.min
 import kotlin.math.sin
 
 /** The live values a design can show. */
-data class SceneData(val now: Calendar, val battery: Int, val charging: Boolean)
+data class SceneData(
+    val now: Calendar,
+    val battery: Int,
+    val charging: Boolean,
+    val device: DeviceInfo = DeviceInfo(),
+)
 
 /** One drawing pass: the canvas, the user's style and small drawing helpers. */
 class Scene(

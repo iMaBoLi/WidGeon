@@ -30,6 +30,20 @@ class WidgetKind(val provider: Class<out WidgetProvider>, val topic: Topic, val 
             WidgetKind(BatteryWideWidget::class.java, Topic.BATTERY, WidgetSize.WIDE),
             WidgetKind(CountdownSmallWidget::class.java, Topic.COUNTDOWN, WidgetSize.SMALL),
             WidgetKind(CountdownWideWidget::class.java, Topic.COUNTDOWN, WidgetSize.WIDE),
+            WidgetKind(MoonSmallWidget::class.java, Topic.MOON, WidgetSize.SMALL),
+            WidgetKind(MoonWideWidget::class.java, Topic.MOON, WidgetSize.WIDE),
+            WidgetKind(MoonLargeWidget::class.java, Topic.MOON, WidgetSize.LARGE),
+            WidgetKind(WorldSmallWidget::class.java, Topic.WORLD, WidgetSize.SMALL),
+            WidgetKind(WorldWideWidget::class.java, Topic.WORLD, WidgetSize.WIDE),
+            WidgetKind(WorldLargeWidget::class.java, Topic.WORLD, WidgetSize.LARGE),
+            WidgetKind(ProgressSmallWidget::class.java, Topic.PROGRESS, WidgetSize.SMALL),
+            WidgetKind(ProgressWideWidget::class.java, Topic.PROGRESS, WidgetSize.WIDE),
+            WidgetKind(ProgressLargeWidget::class.java, Topic.PROGRESS, WidgetSize.LARGE),
+            WidgetKind(DeviceSmallWidget::class.java, Topic.DEVICE, WidgetSize.SMALL),
+            WidgetKind(DeviceWideWidget::class.java, Topic.DEVICE, WidgetSize.WIDE),
+            WidgetKind(GreetingSmallWidget::class.java, Topic.GREETING, WidgetSize.SMALL),
+            WidgetKind(GreetingWideWidget::class.java, Topic.GREETING, WidgetSize.WIDE),
+            WidgetKind(GreetingStripWidget::class.java, Topic.GREETING, WidgetSize.STRIP),
         )
 
         fun of(className: String): WidgetKind? = all.firstOrNull { it.provider.name == className }

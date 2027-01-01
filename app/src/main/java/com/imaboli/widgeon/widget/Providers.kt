@@ -35,3 +35,31 @@ class BatteryWideWidget : WidgetProvider()
 class CountdownSmallWidget : WidgetProvider()
 
 class CountdownWideWidget : WidgetProvider()
+
+class MoonSmallWidget : WidgetProvider()
+
+class MoonWideWidget : WidgetProvider()
+
+class MoonLargeWidget : WidgetProvider()
+
+class WorldSmallWidget : WidgetProvider()
+
+class WorldWideWidget : WidgetProvider()
+
+class WorldLargeWidget : WidgetProvider()
+
+class ProgressSmallWidget : WidgetProvider()
+
+class ProgressWideWidget : WidgetProvider()
+
+class ProgressLargeWidget : WidgetProvider()
+
+class DeviceSmallWidget : WidgetProvider()
+
+class DeviceWideWidget : WidgetProvider()
+
+class GreetingSmallWidget : WidgetProvider()
+
+class GreetingWideWidget : WidgetProvider()
+
+class GreetingStripWidget : WidgetProvider()
