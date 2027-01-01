@@ -12,14 +12,12 @@ import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -68,16 +66,11 @@ fun SettingsScreen(settings: AppSettings) {
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
-        OutlinedButton(
-            onClick = {
+        SecondaryButton("Open app settings", Modifier.fillMaxWidth()) {
                 val page = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:${context.packageName}"))
                 context.startActivity(page)
-            },
-            modifier = Modifier.heightIn(min = 48.dp),
-        ) { Text("Open app settings") }
-        OutlinedButton(onClick = { WidgetUpdater.updateAll(context) }, modifier = Modifier.heightIn(min = 48.dp)) {
-            Text("Refresh all widgets")
         }
+        SecondaryButton("Refresh all widgets", Modifier.fillMaxWidth()) { WidgetUpdater.updateAll(context) }
 
         Text(
             "Widgeon version ${BuildConfig.VERSION_NAME}",

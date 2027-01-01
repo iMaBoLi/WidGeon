@@ -18,7 +18,7 @@ class AppSettings private constructor(context: Context) {
     private val appContext = context.applicationContext
     private val prefs = appContext.getSharedPreferences("app", Context.MODE_PRIVATE)
 
-    private var themeState by mutableStateOf(prefs.getString("theme", "drake")!!)
+    private var themeState by mutableStateOf(prefs.getString("theme", "nova")!!)
     private var motionState by mutableStateOf(prefs.getBoolean("motion", true))
     private var digitsState by mutableStateOf(prefs.getBoolean("faDigits", false))
     private var h24State by mutableStateOf(prefs.getBoolean("h24", true))

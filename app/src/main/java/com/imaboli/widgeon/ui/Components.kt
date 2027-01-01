@@ -19,7 +19,10 @@ import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.RectangleShape
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
@@ -71,7 +74,7 @@ fun WidgetPreview(
 }
 
 /** Clickable with ripple plus a small spring "give" while pressed. */
-fun Modifier.bouncyClick(label: String? = null, onClick: () -> Unit): Modifier = composed {
+fun Modifier.bouncyClick(label: String? = null, shape: Shape = RectangleShape, onClick: () -> Unit): Modifier = composed {
     val interaction = remember { MutableInteractionSource() }
     val pressed by interaction.collectIsPressedAsState()
     val animate = LocalAnimate.current
@@ -81,6 +84,7 @@ fun Modifier.bouncyClick(label: String? = null, onClick: () -> Unit): Modifier =
         label = "press",
     )
     graphicsLayer { scaleX = scale; scaleY = scale }
+        .clip(shape)
         .clickable(interaction, LocalIndication.current, onClickLabel = label, role = Role.Button, onClick = onClick)
 }
 

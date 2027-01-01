@@ -76,7 +76,7 @@ private fun animated(color: Int, animate: Boolean): Color {
 @Composable
 fun WidgeonTheme(settings: AppSettings, content: @Composable () -> Unit) {
     val dark = isSystemInDarkTheme()
-    val id = if (settings.theme == SYSTEM_THEME) (if (dark) "drake" else "flank") else settings.theme
+    val id = if (settings.theme == SYSTEM_THEME) (if (dark) "nova" else "flank") else settings.theme
     val palette = Palettes.get(id)
     val animate = settings.animate
 

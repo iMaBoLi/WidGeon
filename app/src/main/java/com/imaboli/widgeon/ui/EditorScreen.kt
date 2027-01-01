@@ -22,18 +22,13 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -95,8 +90,10 @@ fun EditorScreen(
             contentAlignment = Alignment.Center,
             modifier = Modifier
                 .fillMaxWidth()
-                .height(220.dp)
                 .padding(horizontal = 20.dp, vertical = 8.dp)
+                .panel()
+                .height(228.dp)
+                .padding(12.dp)
                 .animateContentSize(if (animate) spring() else snap()),
         ) {
             val width = when (size) {
@@ -108,14 +105,14 @@ fun EditorScreen(
         }
 
         Column(
-            verticalArrangement = Arrangement.spacedBy(16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
             modifier = Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 20.dp),
         ) {
             if (sizes.size > 1) {
                 Section("Size") {
                     LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         items(sizes) {
-                            FilterChip(selected = it == size, onClick = { size = it }, label = { Text(it.label) })
+                            PillChip(it.label, it == size) { size = it }
                         }
                     }
                 }
@@ -123,11 +120,7 @@ fun EditorScreen(
             Section("Design") {
                 LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     items(Designs.of(design.topic)) {
-                        FilterChip(
-                            selected = it.id == design.id,
-                            onClick = { update(style.copy(designId = it.id)) },
-                            label = { Text(it.title) },
-                        )
+                        PillChip(it.title, it.id == design.id) { update(style.copy(designId = it.id)) }
                     }
                 }
             }
@@ -135,6 +128,7 @@ fun EditorScreen(
                 OutlinedTextField(
                     value = style.text,
                     onValueChange = { update(style.copy(text = it.take(120))) },
+                    shape = TileShape,
                     label = { Text(if (design.topic == Topic.COUNTDOWN) "Occasion (e.g. until my birthday)" else "Your text") },
                     supportingText = { Text("Leave empty to show the suggested text") },
                     modifier = Modifier.fillMaxWidth(),
@@ -146,7 +140,7 @@ fun EditorScreen(
             Section("Background shape") {
                 LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     items(BackShape.values().toList()) {
-                        FilterChip(selected = it == style.shape, onClick = { update(style.copy(shape = it)) }, label = { Text(it.title) })
+                        PillChip(it.title, it == style.shape) { update(style.copy(shape = it)) }
                     }
                 }
             }
@@ -167,27 +161,13 @@ fun EditorScreen(
             }
         }
 
-        Button(
-            onClick = { onDone(style, size) },
-            modifier = Modifier.fillMaxWidth().padding(20.dp).heightIn(min = 52.dp),
-        ) { Text(actionLabel, style = MaterialTheme.typography.titleMedium) }
+        PrimaryButton(actionLabel, Modifier.fillMaxWidth().padding(20.dp)) { onDone(style, size) }
     }
 }
 
 @Composable
 private fun Section(title: String, content: @Composable () -> Unit) {
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text(title, style = MaterialTheme.typography.titleMedium)
-        content()
-    }
-}
-
-@Composable
-fun Toggle(title: String, checked: Boolean, onChange: (Boolean) -> Unit) {
-    Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().bouncyClick { onChange(!checked) }) {
-        Text(title, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f).padding(vertical = 12.dp))
-        Switch(checked = checked, onCheckedChange = onChange)
-    }
+    Panel(title) { content() }
 }
 
 @Composable
@@ -222,14 +202,14 @@ private fun FontPicker(style: WidgetStyle, update: (WidgetStyle) -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             items(FontGroup.values().toList()) {
-                FilterChip(selected = it == group, onClick = { group = it }, label = { Text(it.title) })
+                PillChip(it.title, it == group) { group = it }
             }
         }
         LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             items(FontCatalog.all.filter { it.group == group }, key = { it.id }) { font ->
                 val isSelected = font.id == style.fontId
                 Surface(
-                    shape = RoundedCornerShape(16.dp),
+                    shape = TileShape,
                     color = MaterialTheme.colorScheme.surfaceContainerHigh,
                     border = if (isSelected) BorderStroke(2.dp, MaterialTheme.colorScheme.primary) else null,
                     modifier = Modifier
@@ -256,8 +236,10 @@ private fun FontPicker(style: WidgetStyle, update: (WidgetStyle) -> Unit) {
 private fun DateButton(style: WidgetStyle, update: (WidgetStyle) -> Unit) {
     val context = LocalContext.current
     val current = GregorianCalendar().apply { if (style.targetMillis > 0) timeInMillis = style.targetMillis }
-    OutlinedButton(
-        onClick = {
+    SecondaryButton(
+        if (style.targetMillis > 0) "Change the date" else "Pick a date (default: Nowruz)",
+        Modifier.fillMaxWidth(),
+    ) {
             DatePickerDialog(
                 context,
                 { _, year, month, day -> update(style.copy(targetMillis = GregorianCalendar(year, month, day).timeInMillis)) },
@@ -265,8 +247,5 @@ private fun DateButton(style: WidgetStyle, update: (WidgetStyle) -> Unit) {
                 current.get(Calendar.MONTH),
                 current.get(Calendar.DAY_OF_MONTH),
             ).show()
-        },
-    ) {
-        Text(if (style.targetMillis > 0) "Change the date" else "Pick a date (default: Nowruz)")
     }
 }

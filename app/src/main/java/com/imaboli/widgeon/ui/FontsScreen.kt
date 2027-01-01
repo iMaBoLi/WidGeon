@@ -9,16 +9,14 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.selected
@@ -34,53 +32,43 @@ fun FontsScreen(settings: AppSettings) {
     var group by rememberSaveable { mutableStateOf(FontGroup.PERSIAN_MODERN) }
 
     Column(Modifier.fillMaxSize()) {
-        Text(
-            "${FontCatalog.all.size} fonts",
-            style = MaterialTheme.typography.headlineLarge,
-            modifier = Modifier.padding(horizontal = 20.dp, vertical = 8.dp),
-        )
-        Text(
-            "Tap a font to make it the default for new widgets.",
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.padding(horizontal = 20.dp),
-        )
+        ScreenHeader("${FontCatalog.all.size} fonts", "Tap a font to make it the default for new widgets")
         LazyRow(
-            contentPadding = PaddingValues(16.dp),
+            contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             items(FontGroup.values().toList()) {
-                FilterChip(selected = it == group, onClick = { group = it }, label = { Text(it.title) })
+                PillChip(it.title, it == group) { group = it }
             }
         }
         LazyColumn(
-            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 16.dp),
+            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 8.dp, bottom = LocalBottomSpace.current),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             items(FontCatalog.all.filter { it.group == group }, key = { it.id }) { font ->
                 val isDefault = settings.defaultFont == font.id
-                Surface(
-                    shape = RoundedCornerShape(20.dp),
-                    color = if (isDefault) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceContainerHigh,
-                    modifier = Modifier
+                Column(
+                    Modifier
                         .fillMaxWidth()
-                        .bouncyClick { settings.defaultFont = if (isDefault) "" else font.id }
-                        .semantics { selected = isDefault },
+                        .bouncyClick(shape = PanelShape) { settings.defaultFont = if (isDefault) "" else font.id }
+                        .panel(highlighted = isDefault)
+                        .semantics { selected = isDefault }
+                        .padding(18.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
-                    Column(Modifier.padding(16.dp)) {
-                        Text(
-                            "Still water, 12:34",
-                            style = MaterialTheme.typography.bodyLarge.copy(
-                                fontFamily = rememberFontFamily(context, font.id),
-                                fontSize = 26.sp,
-                                lineHeight = 44.sp,
-                            ),
-                        )
-                        Text(
-                            if (isDefault) "${font.label}, default" else font.label,
-                            style = MaterialTheme.typography.labelMedium,
-                        )
-                    }
+                    Text(
+                        "Still water, 12:34",
+                        style = MaterialTheme.typography.bodyLarge.copy(
+                            fontFamily = rememberFontFamily(context, font.id),
+                            fontSize = 26.sp,
+                            lineHeight = 44.sp,
+                        ),
+                    )
+                    Text(
+                        if (isDefault) "${font.label}, default" else font.label,
+                        style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
                 }
             }
         }

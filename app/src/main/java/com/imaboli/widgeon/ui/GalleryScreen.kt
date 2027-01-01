@@ -15,7 +15,6 @@ import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.itemsIndexed
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -59,7 +58,7 @@ fun GalleryScreen(settings: AppSettings, onOpen: (Design) -> Unit) {
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             items(Topic.values().toList()) {
-                FilterChip(selected = it == topic, onClick = { topic = it }, label = { Text(it.title) })
+                PillChip(it.title, it == topic) { topic = it }
             }
         }
         Crossfade(topic, animationSpec = if (animate) tween(220) else snap(), label = "topic") { shown ->

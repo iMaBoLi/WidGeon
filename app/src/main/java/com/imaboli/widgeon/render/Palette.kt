@@ -16,6 +16,7 @@ private fun p(id: String, title: String, start: Long, end: Long, ink: Long, acce
 
 object Palettes {
     val all = listOf(
+        p("nova", "Nova", 0xFF100E24, 0xFF241E52, 0xFFF5F3FF, 0xFF8EF2D0, 0xFFBDB5F0),
         p("drake", "Drake", 0xFF0B2027, 0xFF12323C, 0xFFF5F8F9, 0xFFF4C55C, 0xFFA9CBDD),
         p("chestnut", "Chestnut", 0xFF6A2517, 0xFF82301F, 0xFFFFF6E8, 0xFFFFD36B, 0xFFFFD0C0),
         p("breast", "Dawn pink", 0xFFE59A8C, 0xFFF2BDB2, 0xFF2A0F0B, 0xFF5E1F10, 0xFF4A2018),

@@ -7,11 +7,9 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -47,11 +45,7 @@ fun MyWidgetsScreen(settings: AppSettings, onBrowse: () -> Unit) {
     }
 
     Column(Modifier.fillMaxSize()) {
-        Text(
-            "My widgets",
-            style = MaterialTheme.typography.headlineLarge,
-            modifier = Modifier.padding(horizontal = 20.dp, vertical = 8.dp),
-        )
+        ScreenHeader("My widgets", "Tap a widget to change how it looks")
         if (widgets.isEmpty()) {
             Column(
                 verticalArrangement = Arrangement.Center,
@@ -59,25 +53,30 @@ fun MyWidgetsScreen(settings: AppSettings, onBrowse: () -> Unit) {
                 modifier = Modifier.fillMaxSize().padding(32.dp),
             ) {
                 Text("No widgets on your home screen yet.", style = MaterialTheme.typography.bodyLarge)
-                Button(onClick = onBrowse, modifier = Modifier.padding(top = 16.dp).heightIn(min = 48.dp)) {
-                    Text("Choose a widget")
-                }
+                PrimaryButton("Choose a widget", Modifier.padding(top = 16.dp), onBrowse)
             }
         } else {
-            LazyColumn(contentPadding = PaddingValues(20.dp), verticalArrangement = Arrangement.spacedBy(20.dp)) {
+            LazyColumn(
+                contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 4.dp, bottom = LocalBottomSpace.current),
+                verticalArrangement = Arrangement.spacedBy(14.dp),
+            ) {
                 items(widgets, key = { it.first }) { (id, kind, style) ->
                     val title = "${Designs.get(style.designId).title}, ${kind.size.label}"
                     Column(
-                        Modifier.fillMaxWidth().bouncyClick("Edit $title") {
-                            context.startActivity(
-                                Intent(context, ConfigActivity::class.java)
-                                    .putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, id),
-                            )
-                        },
+                        Modifier
+                            .fillMaxWidth()
+                            .bouncyClick("Edit $title", PanelShape) {
+                                context.startActivity(
+                                    Intent(context, ConfigActivity::class.java)
+                                        .putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, id),
+                                )
+                            }
+                            .panel()
+                            .padding(18.dp),
                         horizontalAlignment = Alignment.CenterHorizontally,
                     ) {
                         WidgetPreview(style, kind.size, Modifier.fillMaxWidth(if (kind.size.widthDp < 200) 0.5f else 1f))
-                        Text(title, style = MaterialTheme.typography.labelLarge, modifier = Modifier.padding(top = 8.dp))
+                        Text(title, style = MaterialTheme.typography.labelLarge, modifier = Modifier.padding(top = 12.dp))
                     }
                 }
             }
