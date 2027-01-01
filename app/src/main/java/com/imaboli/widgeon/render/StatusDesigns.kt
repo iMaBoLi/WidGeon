@@ -66,7 +66,7 @@ private val Scene.daysLeft: Int
 /** Whole local days since the epoch, so daylight-saving shifts never lose a day. */
 private fun epochDay(c: Calendar): Long {
     val local = c.timeInMillis + c.get(Calendar.ZONE_OFFSET) + c.get(Calendar.DST_OFFSET)
-    return Math.floorDiv(local, 86_400_000L)
+    return local.floorDiv(86_400_000L)
 }
 
 private val Scene.occasion get() = style.text.ifBlank { "تا نوروز" }
