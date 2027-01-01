@@ -1,78 +1,75 @@
 <div align="center">
 
-<img src="docs/banner.svg" alt="Widgeon، ویجت‌های زیبا برای اندروید" width="100%">
+<img src="docs/hero.svg" alt="Widgeon: one clock widget cycling through different fonts, colors and layouts" width="100%">
 
-![نسخه](https://img.shields.io/badge/version-0.1.0-F4C55C?style=for-the-badge&labelColor=0B2027)
-![اندروید](https://img.shields.io/badge/Android-6.0%2B-1F8A70?style=for-the-badge&labelColor=0B2027)
-![کاتلین](https://img.shields.io/badge/Kotlin-Jetpack_Compose-A9CBDD?style=for-the-badge&labelColor=0B2027)
-
-</div>
-
-<div dir="rtl">
-
-**Widgeon** (نام نوعی مرغابی) برنامه‌ی ساخت ویجت برای صفحه اصلی اندروید است: ساعت، تقویم، شعر و متن، اشکال، باتری و روزشمار، با فونت‌های فارسی و لاتین.
-
-## امکانات
-
-| | |
-|---|---|
-| طرح ویجت | ۵۳ طرح، که ۲۷ تای آن‌ها ساعت است |
-| فونت | ۸۳ فونت در ۷ دسته |
-| اندازه | ۲×۲، ۴×۲، ۴×۴ و ۴×۱ (۱۸ ویجت در فهرست لانچر) |
-| رنگ و پوسته | ۲۲ پالت برای ویجت‌ها و خود برنامه |
-| شکل زمینه | گوشه گرد، تیز، کپسول، دایره، برگ، بلیت، بدون زمینه |
-| فارسی | رابط راست‌به‌چپ، اعداد فارسی، تقویم شمسی، ساعت به حروف |
-| پویانمایی | جابه‌جایی صفحه‌ها، ورود کارت‌ها و بازخورد لمس، با امکان خاموش کردن |
-
-## طرح‌ها
-
-- **ساعت:** پشته‌ای، عقربه‌ای (ساده، عددی، رومی)، حلقه‌ها، به حروف، ورقی، دودویی، نئونی، ماتریس نقطه‌ای، هفت‌قطعه‌ای، مسیر خورشید، حبابی، رادار، مداری و بیشتر
-- **تقویم:** برگه تقویم، ماه کامل، روز بزرگ، هفته، پیشرفت سال، حلقه ماه
-- **متن و شعر:** بیت روز، نقل قول، تیتر درشت، یادداشت، تابلو نئون، دفتر خط‌دار
-- **اشکال:** موج، شمسه، طلوع، حباب رنگی، قلب، قاب، کاشی
-- **باتری:** حلقه، کلاسیک، عدد بزرگ، پله‌ای
-- **روزشمار:** عدد بزرگ، حلقه، بلیت (پیش‌فرض: تا نوروز)
-
-## ساختن برنامه
-
-> این نسخه فقط کد منبع است و هنوز ساخته و آزمایش نشده است.
-
-1. مخزن را دریافت کنید و در **Android Studio** (نسخه‌ای که از Android Gradle Plugin 8.13 پشتیبانی کند) باز کنید.
-2. صبر کنید Gradle همگام شود. به JDK 17 و Android SDK 36 نیاز است.
-3. از منوی Build گزینه‌ی ساخت APK را بزنید.
-
-فایل اجرایی Gradle Wrapper در مخزن نیست. برای ساخت از خط فرمان، یک بار `gradle wrapper` را اجرا کنید.
-
-## افزودن ویجت
-
-از داخل برنامه طرحی را انتخاب و «افزودن به صفحه اصلی» را بزنید، یا انگشتتان را روی صفحه اصلی نگه دارید و از بخش ویجت‌ها، Widgeon را انتخاب کنید. با لمس هر ویجت می‌توانید ظاهرش را تغییر دهید.
-
-دکمه‌ی افزودن از داخل برنامه به اندروید ۸ و بالاتر و لانچر سازگار نیاز دارد.
-
-## نکته‌ها
-
-- ساعت‌ها هر دقیقه به‌روز می‌شوند و گوشیِ خواب را بیدار نمی‌کنند. اگر گوشی شما برنامه‌های پس‌زمینه را می‌بندد، محدودیت باتری را برای Widgeon بردارید.
-- برنامه از مجوز `USE_EXACT_ALARM` استفاده می‌کند. Google Play این مجوز را فقط برای برنامه‌های ساعت، زنگ و تقویم می‌پذیرد.
-
-## ساختار کد
+[![Download APK](https://img.shields.io/badge/Download-APK_0.1.0-F4C55C?style=for-the-badge&labelColor=0B2027)](https://github.com/iMaBoLi/WidGeon/releases/latest)
+![Android 6.0+](https://img.shields.io/badge/Android-6.0%2B-1F8A70?style=for-the-badge&labelColor=0B2027)
+![Kotlin and Jetpack Compose](https://img.shields.io/badge/Kotlin-Jetpack_Compose-A9CBDD?style=for-the-badge&labelColor=0B2027)
 
 </div>
+
+Widgeon (a kind of duck) is an Android app for home screen widgets: clocks, calendars, quotes, shapes, battery and countdowns, each with the font and colors you choose.
+
+## What you get
+
+| Topic | Designs | Examples |
+|---|---|---|
+| Clock | 27 | Stacked, analog, rings, in words, flip, binary, neon, dot matrix, sun path, radar |
+| Calendar | 6 | Calendar page, full month, week, year progress |
+| Quotes | 6 | Daily verse, quote, neon sign, sticky note |
+| Shapes | 7 | Waves, star, sunrise, heart, tiles |
+| Battery | 4 | Ring, classic cell, big number, steps |
+| Countdown | 3 | Big countdown, ring, day ticket |
+
+- **83 fonts** in 7 groups, including Arabic, Persian and calligraphy faces.
+- **22 palettes**, used by both the widgets and the app theme.
+- **7 background shapes**: rounded, sharp, pill, circle, leaf, ticket or none, with adjustable opacity.
+- **Live editor** that draws the preview with the same renderer as the home screen.
+- Optional Persian (Jalali) calendar and Persian digits.
+
+## Sizes
+
+<div align="center">
+<img src="docs/sizes.svg" alt="The same home screen with a 2×2, 4×2, 4×4 and 4×1 widget" width="100%">
+</div>
+
+Not every topic comes in every size. Your launcher lists 18 widgets in total.
+
+## Install
+
+1. Download `Widgeon-0.1.0.apk` from the [latest release](https://github.com/iMaBoLi/WidGeon/releases/latest).
+2. Open it on your phone and allow installing from that source.
+3. Open Widgeon, pick a design and tap **Add to home screen**.
+
+You can also long-press the home screen, open **Widgets** and choose Widgeon. Tap a placed widget to change how it looks. Adding from inside the app needs Android 8 or newer and a launcher that supports it.
+
+## Good to know
+
+- Clocks update every minute without waking a sleeping phone. If your phone stops background apps, remove the battery restriction for Widgeon.
+- The app uses the `USE_EXACT_ALARM` permission. Google Play accepts it only for clock, alarm and calendar apps.
+- 0.1.0 is the first release. If something breaks, [open an issue](https://github.com/iMaBoLi/WidGeon/issues).
+
+## Build from source
+
+You need JDK 17, Android SDK 36 and Gradle 8.13.
+
+```bash
+gradle assembleRelease
+```
+
+Pushing a `v*` tag runs the same build on GitHub Actions and publishes the APK as a release.
 
 ```
 app/src/main/
-├── assets/fonts          فونت‌ها
-├── assets/licenses       مجوز هر فونت
+├── assets/fonts          fonts
+├── assets/licenses       license of each font
 └── java/com/imaboli/widgeon/
-    ├── core              تقویم شمسی و اعداد فارسی
-    ├── render            طرح‌ها، رنگ‌ها و موتور رسم
-    ├── widget            ویجت‌ها و به‌روزرسانی
-    └── ui                رابط برنامه (Compose)
+    ├── core              Jalali calendar and number formatting
+    ├── render            designs, palettes and the drawing engine
+    ├── widget            widget providers and updates
+    └── ui                app interface (Compose)
 ```
 
-<div dir="rtl">
+## Font licenses
 
-## مجوز فونت‌ها
-
-فونت‌ها از مخزن [Google Fonts](https://github.com/google/fonts) گرفته شده‌اند و متن مجوز هر کدام در `app/src/main/assets/licenses` قرار دارد.
-
-</div>
+The fonts come from [Google Fonts](https://github.com/google/fonts). Each license is in `app/src/main/assets/licenses`.
