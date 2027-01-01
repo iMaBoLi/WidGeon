@@ -53,6 +53,9 @@ class WidgetKind(val provider: Class<out WidgetProvider>, val topic: Topic, val 
             WidgetKind(PriceWideWidget::class.java, Topic.PRICE, WidgetSize.WIDE),
             WidgetKind(PriceLargeWidget::class.java, Topic.PRICE, WidgetSize.LARGE),
             WidgetKind(PriceStripWidget::class.java, Topic.PRICE, WidgetSize.STRIP),
+            WidgetKind(UsageSmallWidget::class.java, Topic.USAGE, WidgetSize.SMALL),
+            WidgetKind(UsageWideWidget::class.java, Topic.USAGE, WidgetSize.WIDE),
+            WidgetKind(UsageLargeWidget::class.java, Topic.USAGE, WidgetSize.LARGE),
         )
 
         fun of(className: String): WidgetKind? = all.firstOrNull { it.provider.name == className }

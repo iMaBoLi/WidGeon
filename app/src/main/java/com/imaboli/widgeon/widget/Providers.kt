@@ -81,3 +81,9 @@ class PriceWideWidget : WidgetProvider()
 class PriceLargeWidget : WidgetProvider()
 
 class PriceStripWidget : WidgetProvider()
+
+class UsageSmallWidget : WidgetProvider()
+
+class UsageWideWidget : WidgetProvider()
+
+class UsageLargeWidget : WidgetProvider()

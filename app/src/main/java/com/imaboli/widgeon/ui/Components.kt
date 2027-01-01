@@ -15,6 +15,10 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.lifecycle.compose.LifecycleEventEffect
+import androidx.lifecycle.Lifecycle
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -71,7 +75,11 @@ fun WidgetPreview(
     if (market) {
         LaunchedEffect(minute) { withContext(Dispatchers.IO) { Prices.refresh(context) } }
     }
-    val bitmap by produceState<ImageBitmap?>(null, style, size, minute, density, count, prices) {
+    // Usage access is switched on in system settings, so look again on return.
+    var returns by remember { mutableIntStateOf(0) }
+    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { returns++ }
+    val resumed = if (Designs.get(style.designId).topic == Topic.USAGE) returns else 0
+    val bitmap by produceState<ImageBitmap?>(null, style, size, minute, density, count, prices, resumed) {
         value = withContext(Dispatchers.Default) {
             Renderer.render(
                 context,

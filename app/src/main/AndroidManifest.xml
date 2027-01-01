@@ -1,17 +1,30 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
 
     <uses-feature android:name="android.software.app_widgets" android:required="true" />
 
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <!-- Gold and currency widgets download prices. -->
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- App usage widgets; the user switches this on in system settings. -->
+    <uses-permission
+        android:name="android.permission.PACKAGE_USAGE_STATS"
+        tools:ignore="ProtectedPermissions" />
     <!-- Minute-accurate clock widgets. -->
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" android:maxSdkVersion="32" />
     <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
 
     <!-- Lets a widget tap open the phone's alarm, calendar and battery screens. -->
     <queries>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.HOME" />
+        </intent>
         <intent>
             <action android:name="android.intent.action.SHOW_ALARMS" />
         </intent>
@@ -523,6 +536,39 @@
             <meta-data
                 android:name="android.appwidget.provider"
                 android:resource="@xml/widget_price_strip" />
+        </receiver>
+        <receiver
+            android:name=".widget.UsageSmallWidget"
+            android:exported="false"
+            android:label="@string/widget_usage_small">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_usage_small" />
+        </receiver>
+        <receiver
+            android:name=".widget.UsageWideWidget"
+            android:exported="false"
+            android:label="@string/widget_usage_wide">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_usage_wide" />
+        </receiver>
+        <receiver
+            android:name=".widget.UsageLargeWidget"
+            android:exported="false"
+            android:label="@string/widget_usage_large">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_usage_large" />
         </receiver>
     </application>
 </manifest>

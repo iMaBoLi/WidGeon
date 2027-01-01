@@ -1,6 +1,11 @@
 package com.imaboli.widgeon.ui
 
 import android.app.DatePickerDialog
+import com.imaboli.widgeon.render.Usage
+import androidx.lifecycle.compose.LifecycleEventEffect
+import androidx.lifecycle.Lifecycle
+import android.provider.Settings
+import android.content.Intent
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.Dispatchers
@@ -188,6 +193,7 @@ private fun DesignTab(
     }
     if (design.topic == Topic.COUNTDOWN) DateButton(style, update)
     if (design.topic == Topic.PRICE) AssetPicker(style, update)
+    if (design.topic == Topic.USAGE) UsageAccess()
     if (design.topic == Topic.COUNTER) {
         Section("Daily goal: ${style.goal}") {
             Slider(
@@ -219,6 +225,21 @@ private fun AssetPicker(style: WidgetStyle, update: (WidgetStyle) -> Unit) {
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
+    }
+}
+
+@Composable
+private fun UsageAccess() {
+    val context = LocalContext.current
+    var allowed by remember { mutableStateOf(Usage.allowed(context)) }
+    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { allowed = Usage.allowed(context) }
+    if (!allowed) {
+        Section("Usage access is off") {
+            Text("The preview shows sample numbers. Allow usage access so the widget can count your app hours. They stay on your phone.")
+            SecondaryButton("Allow usage access", Modifier.fillMaxWidth()) {
+                runCatching { context.startActivity(Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS)) }
+            }
+        }
     }
 }
 

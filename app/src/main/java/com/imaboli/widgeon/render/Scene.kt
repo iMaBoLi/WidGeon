@@ -27,6 +27,8 @@ data class SceneData(
     val count: Int? = null,
     val prices: Map<Asset, Quote> = emptyMap(),
     val pricesUpdated: Long = 0L,
+    /** Filled for usage designs only; null without usage access. */
+    val usage: UsageDay? = null,
 )
 
 /** One drawing pass: the canvas, the user's style and small drawing helpers. */

@@ -55,8 +55,10 @@ object Renderer {
             sceneH = side
         }
         canvas.scale(style.contentScale, style.contentScale, sceneW / 2f, sceneH / 2f)
-        val scene = Scene(canvas, sceneW, sceneH, style, palette, Typefaces.get(context, style.fontId), data)
-        Designs.get(style.designId).draw(scene)
+        val design = Designs.get(style.designId)
+        val live = if (design.topic == Topic.USAGE) data.copy(usage = Usage.today(context)) else data
+        val scene = Scene(canvas, sceneW, sceneH, style, palette, Typefaces.get(context, style.fontId), live)
+        design.draw(scene)
         canvas.restore()
         if (style.border) {
             // Half of the stroke falls outside the shape and is clipped away.

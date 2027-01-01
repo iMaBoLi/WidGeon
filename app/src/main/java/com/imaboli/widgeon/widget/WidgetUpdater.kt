@@ -7,12 +7,14 @@ import android.content.Context
 import android.content.Intent
 import android.content.res.Configuration
 import android.provider.AlarmClock
+import android.provider.Settings
 import android.widget.RemoteViews
 import com.imaboli.widgeon.R
 import com.imaboli.widgeon.render.Designs
 import com.imaboli.widgeon.render.Renderer
 import com.imaboli.widgeon.render.TapAction
 import com.imaboli.widgeon.render.Topic
+import com.imaboli.widgeon.render.Usage
 import com.imaboli.widgeon.render.WidgetStyle
 import com.imaboli.widgeon.ui.ConfigActivity
 
@@ -57,12 +59,19 @@ object WidgetUpdater {
         views.setImageViewBitmap(R.id.widget_image, bitmap)
         views.setContentDescription(R.id.widget_image, Designs.get(style.designId).let { "${it.topic.title}, ${it.title}" })
 
-        views.setOnClickPendingIntent(R.id.widget_image, tapIntent(context, id, style.tap))
+        views.setOnClickPendingIntent(R.id.widget_image, tapIntent(context, id, style))
         manager.updateAppWidget(id, views)
     }
 
-    private fun tapIntent(context: Context, id: Int, action: TapAction): PendingIntent {
+    private fun tapIntent(context: Context, id: Int, style: WidgetStyle): PendingIntent {
         val flags = PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+        val action = style.tap
+        if (Designs.get(style.designId).topic == Topic.USAGE && !Usage.allowed(context)) {
+            val access = Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            if (access.resolveActivity(context.packageManager) != null) {
+                return PendingIntent.getActivity(context, id * 10 + 9, access, flags)
+            }
+        }
         if (action == TapAction.REFRESH) {
             val tick = Intent(context, TickReceiver::class.java).setAction(TickScheduler.ACTION_TICK)
                 .putExtra(TickReceiver.EXTRA_FORCE, true)

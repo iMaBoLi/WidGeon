@@ -55,4 +55,8 @@
     <string name="widget_price_wide">Gold and currency 4×2</string>
     <string name="widget_price_large">Gold and currency 4×4</string>
     <string name="widget_price_strip">Gold and currency 4×1</string>
+    <string name="desc_usage">App usage</string>
+    <string name="widget_usage_small">App usage 2×2</string>
+    <string name="widget_usage_wide">App usage 4×2</string>
+    <string name="widget_usage_large">App usage 4×4</string>
 </resources>
