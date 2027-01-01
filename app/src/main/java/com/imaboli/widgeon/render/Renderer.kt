@@ -14,6 +14,7 @@ import android.graphics.Shader
 import android.os.BatteryManager
 import com.imaboli.widgeon.core.PersianCalendar
 import com.imaboli.widgeon.fonts.Typefaces
+import com.imaboli.widgeon.market.Prices
 import kotlin.math.min
 import kotlin.math.sqrt
 
@@ -174,6 +175,13 @@ object Renderer {
         val scale = status?.getIntExtra(BatteryManager.EXTRA_SCALE, -1) ?: -1
         val plugged = status?.getIntExtra(BatteryManager.EXTRA_PLUGGED, 0) ?: 0
         val percent = if (level >= 0 && scale > 0) level * 100 / scale else 100
-        return SceneData(PersianCalendar.today(), percent, plugged != 0, DeviceInfo.read(context))
+        return SceneData(
+            PersianCalendar.today(),
+            percent,
+            plugged != 0,
+            DeviceInfo.read(context),
+            prices = Prices.cached(context),
+            pricesUpdated = Prices.updated(context),
+        )
     }
 }

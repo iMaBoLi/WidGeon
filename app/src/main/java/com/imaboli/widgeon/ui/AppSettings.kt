@@ -138,7 +138,11 @@ class AppSettings private constructor(context: Context) {
             persianDigits = persianDigits && (defaultFont.isEmpty() || FontCatalog.get(defaultFont).group.persian),
             use24h = use24h,
             jalali = jalali,
-            tap = if (design.topic == Topic.COUNTER) TapAction.COUNT else TapAction.EDIT,
+            tap = when (design.topic) {
+                Topic.COUNTER -> TapAction.COUNT
+                Topic.PRICE -> TapAction.REFRESH
+                else -> TapAction.EDIT
+            },
             goal = 8,
         )
     }

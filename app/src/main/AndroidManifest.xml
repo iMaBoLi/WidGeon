@@ -4,6 +4,8 @@
     <uses-feature android:name="android.software.app_widgets" android:required="true" />
 
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- Gold and currency widgets download prices. -->
+    <uses-permission android:name="android.permission.INTERNET" />
     <!-- Minute-accurate clock widgets. -->
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" android:maxSdkVersion="32" />
     <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
@@ -477,6 +479,50 @@
             <meta-data
                 android:name="android.appwidget.provider"
                 android:resource="@xml/widget_counter_wide" />
+        </receiver>
+        <receiver
+            android:name=".widget.PriceSmallWidget"
+            android:exported="false"
+            android:label="@string/widget_price_small">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_price_small" />
+        </receiver>
+        <receiver
+            android:name=".widget.PriceWideWidget"
+            android:exported="false"
+            android:label="@string/widget_price_wide">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_price_wide" />
+        </receiver>
+        <receiver
+            android:name=".widget.PriceLargeWidget"
+            android:exported="false"
+            android:label="@string/widget_price_large">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_price_large" />
+        </receiver>
+        <receiver
+            android:name=".widget.PriceStripWidget"
+            android:exported="false"
+            android:label="@string/widget_price_strip">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_price_strip" />
         </receiver>
     </application>
 </manifest>

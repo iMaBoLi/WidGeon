@@ -62,6 +62,7 @@ val Topic.look: TopicLook
         Topic.GREETING -> TopicLook(R.drawable.ic_cat_greeting, Color(0xFFFFE27A))
         Topic.NOTE -> TopicLook(R.drawable.ic_cat_note, Color(0xFFFFD88A))
         Topic.COUNTER -> TopicLook(R.drawable.ic_cat_counter, Color(0xFF7FD8FF))
+        Topic.PRICE -> TopicLook(R.drawable.ic_cat_price, Color(0xFFFFD45C))
     }
 
 /** Dark ink that reads on every category colour. */

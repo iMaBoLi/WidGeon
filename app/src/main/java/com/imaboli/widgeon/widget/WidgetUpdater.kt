@@ -12,6 +12,7 @@ import com.imaboli.widgeon.R
 import com.imaboli.widgeon.render.Designs
 import com.imaboli.widgeon.render.Renderer
 import com.imaboli.widgeon.render.TapAction
+import com.imaboli.widgeon.render.Topic
 import com.imaboli.widgeon.render.WidgetStyle
 import com.imaboli.widgeon.ui.ConfigActivity
 
@@ -21,6 +22,11 @@ object WidgetUpdater {
         return WidgetKind.all.flatMap {
             manager.getAppWidgetIds(ComponentName(context, it.provider)).toList()
         }
+    }
+
+    fun hasTopic(context: Context, topic: Topic): Boolean {
+        val manager = AppWidgetManager.getInstance(context)
+        return WidgetKind.of(topic).any { manager.getAppWidgetIds(ComponentName(context, it.provider)).isNotEmpty() }
     }
 
     fun updateAll(context: Context) {
@@ -59,6 +65,7 @@ object WidgetUpdater {
         val flags = PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         if (action == TapAction.REFRESH) {
             val tick = Intent(context, TickReceiver::class.java).setAction(TickScheduler.ACTION_TICK)
+                .putExtra(TickReceiver.EXTRA_FORCE, true)
             return PendingIntent.getBroadcast(context, 1, tick, flags)
         }
         if (action == TapAction.COUNT) {

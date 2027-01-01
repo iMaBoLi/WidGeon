@@ -14,6 +14,7 @@ enum class Topic(val title: String) {
     GREETING("Greeting"),
     NOTE("Notes"),
     COUNTER("Counters"),
+    PRICE("Gold and currency"),
 }
 
 class Design(val id: String, val title: String, val topic: Topic, val draw: Scene.() -> Unit)
@@ -22,7 +23,7 @@ object Designs {
     val all: List<Design> by lazy {
         clockDesigns + calendarDesigns + textDesigns + shapeDesigns + batteryDesigns + countdownDesigns + extraDesigns +
             moonDesigns + worldDesigns + progressDesigns + deviceDesigns + greetingDesigns +
-            utilityDesigns
+            utilityDesigns + priceDesigns
     }
 
     private val byId by lazy { all.associateBy { it.id } }

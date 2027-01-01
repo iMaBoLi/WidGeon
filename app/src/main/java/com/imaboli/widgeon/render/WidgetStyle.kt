@@ -55,6 +55,8 @@ data class WidgetStyle(
     val tap: TapAction = TapAction.EDIT,
     /** Daily target of a counter widget. */
     val goal: Int = 8,
+    /** Comma-separated market assets of a price widget; empty shows the design's own list. */
+    val assets: String = "",
 ) {
     fun toJson(): String = JSONObject()
         .put("design", designId)
@@ -77,6 +79,7 @@ data class WidgetStyle(
         .put("dim", photoDim.toDouble())
         .put("tap", tap.name)
         .put("goal", goal)
+        .put("assets", assets)
         .toString()
 
     companion object {
@@ -103,6 +106,7 @@ data class WidgetStyle(
                 photoDim = o.optDouble("dim", 0.35).toFloat(),
                 tap = TapAction.values().firstOrNull { it.name == o.optString("tap") } ?: TapAction.EDIT,
                 goal = o.optInt("goal", 8),
+                assets = o.optString("assets", ""),
             )
         }.getOrNull()
     }

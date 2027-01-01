@@ -73,3 +73,11 @@ class NoteLargeWidget : WidgetProvider()
 class CounterSmallWidget : WidgetProvider()
 
 class CounterWideWidget : WidgetProvider()
+
+class PriceSmallWidget : WidgetProvider()
+
+class PriceWideWidget : WidgetProvider()
+
+class PriceLargeWidget : WidgetProvider()
+
+class PriceStripWidget : WidgetProvider()

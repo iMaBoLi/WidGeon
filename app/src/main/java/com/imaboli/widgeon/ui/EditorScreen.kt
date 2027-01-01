@@ -65,6 +65,7 @@ import androidx.compose.ui.unit.dp
 import com.imaboli.widgeon.R
 import com.imaboli.widgeon.fonts.FontCatalog
 import com.imaboli.widgeon.fonts.FontGroup
+import com.imaboli.widgeon.market.Asset
 import com.imaboli.widgeon.render.BackShape
 import com.imaboli.widgeon.render.Designs
 import com.imaboli.widgeon.render.Palettes
@@ -186,6 +187,7 @@ private fun DesignTab(
         )
     }
     if (design.topic == Topic.COUNTDOWN) DateButton(style, update)
+    if (design.topic == Topic.PRICE) AssetPicker(style, update)
     if (design.topic == Topic.COUNTER) {
         Section("Daily goal: ${style.goal}") {
             Slider(
@@ -195,6 +197,28 @@ private fun DesignTab(
                 modifier = Modifier.semantics { contentDescription = "Daily goal" },
             )
         }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun AssetPicker(style: WidgetStyle, update: (WidgetStyle) -> Unit) {
+    val picked = style.assets.split(',').filter { it.isNotEmpty() }
+    Section("Prices to show, in the order you pick them") {
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            PillChip("Design's list", picked.isEmpty()) { update(style.copy(assets = "")) }
+            Asset.values().forEach { asset ->
+                PillChip(asset.title, asset.name in picked) {
+                    val next = if (asset.name in picked) picked - asset.name else (picked + asset.name).takeLast(6)
+                    update(style.copy(assets = next.joinToString(",")))
+                }
+            }
+        }
+        Text(
+            "Prices come from tgju.org. Tap the widget to update it now.",
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
     }
 }
 

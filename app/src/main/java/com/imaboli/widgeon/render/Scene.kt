@@ -9,6 +9,8 @@ import android.graphics.Typeface
 import com.imaboli.widgeon.core.JalaliDate
 import com.imaboli.widgeon.core.PersianCalendar
 import com.imaboli.widgeon.core.localizeDigits
+import com.imaboli.widgeon.market.Asset
+import com.imaboli.widgeon.market.Quote
 import java.util.Calendar
 import java.util.Locale
 import kotlin.math.cos
@@ -23,6 +25,8 @@ data class SceneData(
     val device: DeviceInfo = DeviceInfo(),
     /** Today's tally of a counter widget, or null when there is no placed widget. */
     val count: Int? = null,
+    val prices: Map<Asset, Quote> = emptyMap(),
+    val pricesUpdated: Long = 0L,
 )
 
 /** One drawing pass: the canvas, the user's style and small drawing helpers. */

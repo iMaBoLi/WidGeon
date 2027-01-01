@@ -15,6 +15,7 @@ class PinReceiver : BroadcastReceiver() {
         StyleStore.save(context, id, style)
         WidgetUpdater.update(context, id)
         TickScheduler.schedule(context)
+        context.sendBroadcast(Intent(context, TickReceiver::class.java).setAction(TickScheduler.ACTION_TICK))
     }
 
     companion object {

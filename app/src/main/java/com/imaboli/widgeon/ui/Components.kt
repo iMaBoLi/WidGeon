@@ -31,7 +31,10 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
+import com.imaboli.widgeon.market.Prices
+import com.imaboli.widgeon.render.Designs
 import com.imaboli.widgeon.render.Renderer
+import com.imaboli.widgeon.render.Topic
 import com.imaboli.widgeon.render.WidgetStyle
 import com.imaboli.widgeon.ui.theme.LocalAnimate
 import com.imaboli.widgeon.widget.WidgetSize
@@ -63,7 +66,12 @@ fun WidgetPreview(
     val context = LocalContext.current
     val density = LocalDensity.current.density
     val minute = rememberMinute()
-    val bitmap by produceState<ImageBitmap?>(null, style, size, minute, density, count) {
+    val market = Designs.get(style.designId).topic == Topic.PRICE
+    val prices = if (market) Prices.stamp else 0L
+    if (market) {
+        LaunchedEffect(minute) { withContext(Dispatchers.IO) { Prices.refresh(context) } }
+    }
+    val bitmap by produceState<ImageBitmap?>(null, style, size, minute, density, count, prices) {
         value = withContext(Dispatchers.Default) {
             Renderer.render(
                 context,
