@@ -2,7 +2,7 @@
 
 <img src="docs/hero.svg" alt="Widgeon: one clock widget cycling through different fonts, colors and layouts" width="100%">
 
-[![Download APK](https://img.shields.io/badge/Download-APK_0.1.0-F4C55C?style=for-the-badge&labelColor=0B2027)](https://github.com/iMaBoLi/WidGeon/releases/latest)
+[![Windows builder](https://img.shields.io/badge/Windows_builder-0.1.0-F4C55C?style=for-the-badge&labelColor=0B2027)](https://github.com/iMaBoLi/WidGeon/releases/latest)
 ![Android 6.0+](https://img.shields.io/badge/Android-6.0%2B-1F8A70?style=for-the-badge&labelColor=0B2027)
 ![Kotlin and Jetpack Compose](https://img.shields.io/badge/Kotlin-Jetpack_Compose-A9CBDD?style=for-the-badge&labelColor=0B2027)
 
@@ -35,13 +35,19 @@ Widgeon (a kind of duck) is an Android app for home screen widgets: clocks, cale
 
 Not every topic comes in every size. Your launcher lists 18 widgets in total.
 
-## Install
+## Build it on Windows
 
-1. Download `Widgeon-0.1.0.apk` from the [latest release](https://github.com/iMaBoLi/WidGeon/releases/latest).
-2. Open it on your phone and allow installing from that source.
-3. Open Widgeon, pick a design and tap **Add to home screen**.
+1. Download [`Build-Widgeon.bat`](https://github.com/iMaBoLi/WidGeon/releases/latest) from the latest release.
+2. Double-click it. If Windows SmartScreen stops it, choose **More info**, then **Run anyway**.
+3. Accept the Android SDK license and press **Build APK**.
 
-You can also long-press the home screen, open **Widgets** and choose Widgeon. Tap a placed widget to change how it looks. Adding from inside the app needs Android 8 or newer and a launcher that supports it.
+The builder installs Java 17, the Android SDK and Gradle 8.13 into `%LOCALAPPDATA%\WidgeonBuilder`, builds a signed APK and puts `Widgeon-0.1.0.apk` on your desktop. You need 64-bit Windows 10 or 11, an internet connection and 6 GB of free space. With a phone connected over USB and USB debugging on, **Install on phone** installs it for you.
+
+Keep the `signing` folder inside `WidgeonBuilder`. A new version only installs over the old one when it is signed with the same key.
+
+## Add a widget
+
+Open Widgeon, pick a design and tap **Add to home screen**. You can also long-press the home screen, open **Widgets** and choose Widgeon. Tap a placed widget to change how it looks. Adding from inside the app needs Android 8 or newer and a launcher that supports it.
 
 ## Good to know
 
@@ -49,15 +55,9 @@ You can also long-press the home screen, open **Widgets** and choose Widgeon. Ta
 - The app uses the `USE_EXACT_ALARM` permission. Google Play accepts it only for clock, alarm and calendar apps.
 - 0.1.0 is the first release. If something breaks, [open an issue](https://github.com/iMaBoLi/WidGeon/issues).
 
-## Build from source
+## Project layout
 
-You need JDK 17, Android SDK 36 and Gradle 8.13.
-
-```bash
-gradle assembleRelease
-```
-
-Pushing a `v*` tag runs the same build on GitHub Actions and publishes the APK as a release.
+On other systems, build with JDK 17, Android SDK 36 and Gradle 8.13: `gradle assembleRelease`.
 
 ```
 app/src/main/
