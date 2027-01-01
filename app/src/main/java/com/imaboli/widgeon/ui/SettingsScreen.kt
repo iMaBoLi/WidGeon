@@ -1,6 +1,38 @@
 package com.imaboli.widgeon.ui
 
 import android.app.AlarmManager
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.Dispatchers
+import java.util.Locale
+import java.util.Date
+import java.text.SimpleDateFormat
+import com.imaboli.widgeon.widget.WidgetSize
+import com.imaboli.widgeon.ui.theme.LocalAnimate
+import com.imaboli.widgeon.render.Usage
+import com.imaboli.widgeon.market.Prices
+import com.imaboli.widgeon.R
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.draw.clip
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.Icon
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.animation.togetherWith
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.AnimatedContent
+import androidx.annotation.DrawableRes
+import androidx.activity.compose.BackHandler
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
@@ -62,91 +94,81 @@ private const val REPOSITORY = "https://github.com/iMaBoLi/WidGeon"
 
 private enum class Ask { APPLY_TO_ALL, RESET, LICENSES }
 
+/** The settings are one studio page with six rooms behind it. */
+private enum class Room(val title: String, @DrawableRes val icon: Int, val color: Color) {
+    LOOK("App look", R.drawable.ic_cat_shape, Color(0xFFFF8AD0)),
+    HOME("Home page", R.drawable.ic_home, Color(0xFF9D8CFF)),
+    NEW("New widgets", R.drawable.ic_widgets, Color(0xFFFFC46B)),
+    ACCESS("Permissions", R.drawable.ic_cat_battery, Color(0xFF7EE38F)),
+    DATA("Widgets and prices", R.drawable.ic_cat_progress, Color(0xFF5FD4F4)),
+    ABOUT("About", R.drawable.ic_cat_greeting, Color(0xFFFFE27A)),
+}
+
+/** What the system says right now; read again every time the screen comes back. */
+private class Status(context: Context) {
+    val placed = WidgetUpdater.widgetIds(context).size
+    val exactAlarms = canUseExactAlarms(context)
+    val unrestricted = ignoresBatteryOptimizations(context)
+    val usage = Usage.allowed(context)
+    val missing = listOf(exactAlarms, unrestricted, usage).count { !it }
+}
+
 @Composable
 fun SettingsScreen(settings: AppSettings) {
     val context = LocalContext.current
+    val animate = LocalAnimate.current
+    var room by rememberSaveable { mutableStateOf<Room?>(null) }
     var ask by rememberSaveable { mutableStateOf<Ask?>(null) }
-    // Permissions and widgets can change while the user is away in system screens.
     var version by remember { mutableIntStateOf(0) }
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { version++ }
-    val placed = remember(version) { WidgetUpdater.widgetIds(context).size }
-    val exactAlarms = remember(version) { canUseExactAlarms(context) }
-    val unrestricted = remember(version) { ignoresBatteryOptimizations(context) }
+    val status = remember(version) { Status(context) }
 
-    Column(Modifier.fillMaxSize()) {
-        ScreenHeader("Settings", "Make WidGeon yours")
+    BackHandler(room != null) { room = null }
+
+    AnimatedContent(
+        targetState = room,
+        transitionSpec = {
+            if (!animate) {
+                EnterTransition.None togetherWith ExitTransition.None
+            } else {
+                // Rooms come in from the right and leave the same way.
+                val direction = if (targetState != null) 1 else -1
+                (slideInHorizontally(spring(0.85f, 380f)) { it / 4 * direction } + fadeIn()) togetherWith
+                    (slideOutHorizontally(tween(160)) { -it / 5 * direction } + fadeOut(tween(160)))
+            }
+        },
+        label = "room",
+    ) { shown ->
         Column(
-            verticalArrangement = Arrangement.spacedBy(14.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
             modifier = Modifier
                 .fillMaxSize()
                 .verticalScroll(rememberScrollState())
-                .padding(start = 16.dp, end = 16.dp, top = 4.dp, bottom = LocalBottomSpace.current),
+                .padding(start = 16.dp, end = 16.dp, bottom = LocalBottomSpace.current),
         ) {
-            ThemePanel(settings)
-
-            Panel("Motion and effects") {
-                Toggle("Animations", settings.motion, "Also off when your phone removes animations") { settings.motion = it }
-                Toggle("Background light", settings.backgroundGlow) { settings.backgroundGlow = it }
-                Toggle("Floating widgets", settings.floatingWidgets, "Previews on the home page gently move") {
-                    settings.floatingWidgets = it
-                }
-                Toggle("Vibrate on tab change", settings.haptics) { settings.haptics = it }
-            }
-
-            Panel("Home page") {
-                Label("Cards per row")
-                Choices(listOf(0, 1, 2, 3), settings.columns, { if (it == 0) "Auto" else "$it" }) { settings.columns = it }
-                Toggle("Widget names", settings.showNames) { settings.showNames = it }
-                Label("Category shown first")
-                Choices(Topic.values().toList(), settings.startTopic, { it.title }) { settings.startTopic = it }
-            }
-
-            DefaultsPanel(settings)
-
-            Panel("Your widgets") {
-                Label(if (placed == 1) "1 widget on your home screen" else "$placed widgets on your home screen")
-                SecondaryButton("Refresh all widgets", Modifier.fillMaxWidth()) {
-                    WidgetUpdater.updateAll(context)
-                    TickScheduler.schedule(context)
-                }
-                if (placed > 0) {
-                    SecondaryButton("Apply my defaults to all", Modifier.fillMaxWidth()) { ask = Ask.APPLY_TO_ALL }
-                }
-            }
-
-            Panel("Keeping clocks on time") {
-                Label("Exact alarms: " + if (exactAlarms) "allowed" else "not allowed, clocks may lag")
-                Label("Battery optimization: " + if (unrestricted) "off for WidGeon" else "on, may pause updates")
-                Label("If your phone has Autostart, turn it on for WidGeon.")
-                SecondaryButton("Battery settings", Modifier.fillMaxWidth()) {
-                    val action = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-                        Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS
-                    } else {
-                        Settings.ACTION_SETTINGS
+            if (shown == null) {
+                ScreenHeader("Settings", "Make WidGeon yours")
+                Studio(settings, status)
+                Room.values().toList().chunked(2).forEach { pair ->
+                    Row(horizontalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.height(IntrinsicSize.Max)) {
+                        pair.forEach {
+                            RoomTile(it, summary(it, settings, status), Modifier.weight(1f).fillMaxHeight()) { room = it }
+                        }
                     }
-                    open(context, Intent(action))
                 }
-                SecondaryButton("App settings", Modifier.fillMaxWidth()) {
-                    open(context, Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:${context.packageName}")))
+            } else {
+                Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(vertical = 8.dp)) {
+                    IconButton(onClick = { room = null }) { Icon(painterResource(R.drawable.ic_back), "Back to settings") }
+                    Text(shown.title, style = MaterialTheme.typography.headlineSmall)
                 }
-            }
-
-            Panel("About") {
-                Label("WidGeon ${BuildConfig.VERSION_NAME}")
-                Label("${Designs.all.size} designs, ${WidgetKind.all.size} widget sizes, ${FontCatalog.all.size} fonts")
-                SecondaryButton("Share WidGeon", Modifier.fillMaxWidth()) {
-                    val send = Intent(Intent.ACTION_SEND).setType("text/plain")
-                        .putExtra(Intent.EXTRA_TEXT, "WidGeon, widgets for your home screen: $REPOSITORY")
-                    open(context, Intent.createChooser(send, "Share WidGeon"))
+                when (shown) {
+                    Room.LOOK -> LookRoom(settings)
+                    Room.HOME -> HomeRoom(settings)
+                    Room.NEW -> DefaultsPanel(settings)
+                    Room.ACCESS -> AccessRoom(status)
+                    Room.DATA -> DataRoom(status) { ask = Ask.APPLY_TO_ALL }
+                    Room.ABOUT -> AboutRoom({ ask = Ask.LICENSES }) { ask = Ask.RESET }
                 }
-                SecondaryButton("Source code", Modifier.fillMaxWidth()) {
-                    open(context, Intent(Intent.ACTION_VIEW, Uri.parse(REPOSITORY)))
-                }
-                SecondaryButton("Report a problem", Modifier.fillMaxWidth()) {
-                    open(context, Intent(Intent.ACTION_VIEW, Uri.parse("$REPOSITORY/issues")))
-                }
-                SecondaryButton("Font licenses", Modifier.fillMaxWidth()) { ask = Ask.LICENSES }
-                SecondaryButton("Reset settings", Modifier.fillMaxWidth()) { ask = Ask.RESET }
             }
         }
     }
@@ -173,6 +195,181 @@ fun SettingsScreen(settings: AppSettings) {
         }
         Ask.LICENSES -> Licenses { ask = null }
         null -> Unit
+    }
+}
+
+private fun summary(room: Room, settings: AppSettings, status: Status): String = when (room) {
+    Room.LOOK -> if (settings.theme == SYSTEM_THEME) "Follows your phone" else Palettes.get(settings.theme).title + " theme"
+    Room.HOME -> if (settings.columns == 0) "Starts on ${settings.startTopic.title}" else "${settings.columns} per row"
+    Room.NEW -> settings.defaultShape.title + if (settings.defaultFont.isEmpty()) ", varied fonts" else ", one font"
+    Room.ACCESS -> if (status.missing == 0) "All allowed" else "${status.missing} to check"
+    Room.DATA -> if (status.placed == 1) "1 widget placed" else "${status.placed} widgets placed"
+    Room.ABOUT -> "Version ${BuildConfig.VERSION_NAME}"
+}
+
+/** A live sample of the default look, so a change in "New widgets" shows at once. */
+@Composable
+private fun Studio(settings: AppSettings, status: Status) {
+    val colors = MaterialTheme.colorScheme
+    val design = Designs.of(Topic.CLOCK).first()
+    Column(
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(10.dp),
+        modifier = Modifier.fillMaxWidth().panel().padding(12.dp),
+    ) {
+        Box(
+            contentAlignment = Alignment.Center,
+            modifier = Modifier.fillMaxWidth().clip(TileShape).stage(colors.primary, colors.onBackground.copy(alpha = 0.12f)).padding(18.dp),
+        ) {
+            WidgetPreview(
+                settings.newStyle(design),
+                WidgetSize.WIDE,
+                Modifier.fillMaxWidth().floating(settings.floatingWidgets, 3),
+                "A clock with your default look",
+            )
+        }
+        Text(
+            "${Designs.all.size} designs ready, ${status.placed} on your home screen",
+            style = MaterialTheme.typography.bodyMedium,
+            color = colors.onSurfaceVariant,
+        )
+    }
+}
+
+@Composable
+private fun RoomTile(room: Room, summary: String, modifier: Modifier, onClick: () -> Unit) {
+    val colors = MaterialTheme.colorScheme
+    Column(
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+        modifier = modifier.bouncyClick("Open ${room.title}", PanelShape, onClick).panel().padding(16.dp),
+    ) {
+        Box(contentAlignment = Alignment.Center, modifier = Modifier.size(48.dp).background(room.color, TileShape)) {
+            Icon(painterResource(room.icon), null, tint = Color(0xFF17123A), modifier = Modifier.size(26.dp))
+        }
+        Text(room.title, style = MaterialTheme.typography.titleMedium)
+        Text(summary, style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
+    }
+}
+
+@Composable
+private fun LookRoom(settings: AppSettings) {
+    ThemePanel(settings)
+    Panel("Motion and effects") {
+        Toggle("Animations", settings.motion, "Also off when your phone removes animations") { settings.motion = it }
+        Toggle("Background light", settings.backgroundGlow) { settings.backgroundGlow = it }
+        Toggle("Floating widgets", settings.floatingWidgets, "Previews gently move") { settings.floatingWidgets = it }
+        Toggle("Vibrate on tab change", settings.haptics) { settings.haptics = it }
+    }
+}
+
+@Composable
+private fun HomeRoom(settings: AppSettings) {
+    Panel("Layout") {
+        Label("Cards per row")
+        Choices(listOf(0, 1, 2, 3), settings.columns, { if (it == 0) "Auto" else "$it" }) { settings.columns = it }
+        Toggle("Widget names", settings.showNames) { settings.showNames = it }
+    }
+    Panel("Category shown first") {
+        Choices(Topic.values().toList(), settings.startTopic, { it.title }) { settings.startTopic = it }
+    }
+}
+
+@Composable
+private fun Permission(title: String, why: String, granted: Boolean, action: String, onClick: () -> Unit) {
+    Panel(title) {
+        Label(why)
+        Text(
+            if (granted) "Allowed" else "Not allowed yet",
+            style = MaterialTheme.typography.labelLarge,
+            color = if (granted) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error,
+        )
+        SecondaryButton(action, Modifier.fillMaxWidth(), onClick)
+    }
+}
+
+@Composable
+private fun AccessRoom(status: Status) {
+    val context = LocalContext.current
+    val appPage = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:${context.packageName}"))
+    Permission("App usage", "Needed by the app hours widgets. The numbers stay on your phone.", status.usage, "Open usage access") {
+        open(context, Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS))
+    }
+    Permission("Battery", "Battery optimization can pause widget updates.", status.unrestricted, "Open battery settings") {
+        val action = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+            Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS
+        } else {
+            Settings.ACTION_SETTINGS
+        }
+        open(context, Intent(action))
+    }
+    Permission("Exact alarms", "Keeps clocks changing on the minute.", status.exactAlarms, "Open app settings") {
+        open(context, appPage)
+    }
+    Panel("Autostart") {
+        Label("Some phones stop apps in the background. If yours has Autostart, turn it on for WidGeon.")
+        SecondaryButton("Open app settings", Modifier.fillMaxWidth()) { open(context, appPage) }
+    }
+}
+
+@Composable
+private fun DataRoom(status: Status, onApplyToAll: () -> Unit) {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    var busy by remember { mutableStateOf(false) }
+    var failed by remember { mutableStateOf(false) }
+    val updated = remember(Prices.stamp) { Prices.updated(context) }
+    Panel("Market prices") {
+        Label(
+            if (updated == 0L) {
+                "Not downloaded yet"
+            } else {
+                "Last updated " + SimpleDateFormat("d MMM, HH:mm", Locale.US).format(Date(updated))
+            },
+        )
+        Label("From tgju.org, every 15 minutes while a price widget is placed.")
+        if (failed) Text("No answer from the price server. Check your internet and try again.", color = MaterialTheme.colorScheme.error)
+        SecondaryButton(if (busy) "Updating prices" else "Update prices now", Modifier.fillMaxWidth()) {
+            if (!busy) {
+                busy = true
+                scope.launch {
+                    failed = !withContext(Dispatchers.IO) { Prices.refresh(context, true) }
+                    WidgetUpdater.updateAll(context)
+                    busy = false
+                }
+            }
+        }
+    }
+    Panel("Your widgets") {
+        Label(if (status.placed == 1) "1 widget on your home screen" else "${status.placed} widgets on your home screen")
+        SecondaryButton("Refresh all widgets", Modifier.fillMaxWidth()) {
+            WidgetUpdater.updateAll(context)
+            TickScheduler.schedule(context)
+        }
+        if (status.placed > 0) SecondaryButton("Apply my defaults to all", Modifier.fillMaxWidth(), onApplyToAll)
+    }
+}
+
+@Composable
+private fun AboutRoom(onLicenses: () -> Unit, onReset: () -> Unit) {
+    val context = LocalContext.current
+    Panel("WidGeon ${BuildConfig.VERSION_NAME}") {
+        Label("${Designs.all.size} designs, ${WidgetKind.all.size} widget sizes, ${FontCatalog.all.size} fonts")
+        SecondaryButton("Share WidGeon", Modifier.fillMaxWidth()) {
+            val send = Intent(Intent.ACTION_SEND).setType("text/plain")
+                .putExtra(Intent.EXTRA_TEXT, "WidGeon, widgets for your home screen: $REPOSITORY")
+            open(context, Intent.createChooser(send, "Share WidGeon"))
+        }
+        SecondaryButton("Source code", Modifier.fillMaxWidth()) {
+            open(context, Intent(Intent.ACTION_VIEW, Uri.parse(REPOSITORY)))
+        }
+        SecondaryButton("Report a problem", Modifier.fillMaxWidth()) {
+            open(context, Intent(Intent.ACTION_VIEW, Uri.parse("$REPOSITORY/issues")))
+        }
+        SecondaryButton("Font licenses", Modifier.fillMaxWidth(), onLicenses)
+    }
+    Panel("Start over") {
+        Label("Puts theme, home page and new-widget defaults back. Placed widgets do not change.")
+        SecondaryButton("Reset settings", Modifier.fillMaxWidth(), onReset)
     }
 }
 
