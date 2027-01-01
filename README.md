@@ -2,13 +2,20 @@
 
 <img src="docs/hero.svg" alt="WidGeon: one clock widget cycling through different fonts, colors and layouts" width="100%">
 
-[![Windows builder](https://img.shields.io/badge/Windows_builder-0.3.0-F4C55C?style=for-the-badge&labelColor=0B2027)](https://github.com/iMaBoLi/WidGeon/releases/latest)
+[![Windows builder](https://img.shields.io/badge/Windows_builder-0.2.5-F4C55C?style=for-the-badge&labelColor=0B2027)](https://github.com/iMaBoLi/WidGeon/releases/latest)
 ![Android 6.0+](https://img.shields.io/badge/Android-6.0%2B-1F8A70?style=for-the-badge&labelColor=0B2027)
 ![Kotlin and Jetpack Compose](https://img.shields.io/badge/Kotlin-Jetpack_Compose-A9CBDD?style=for-the-badge&labelColor=0B2027)
 
 </div>
 
 WidGeon is an Android app for home screen widgets: clocks, calendars, quotes, shapes, battery, countdowns, moon, world clock, time progress, device status, greetings, notes, counters, market prices and app usage, each with the font and colors you choose.
+
+## New in 0.2.5
+
+- Gold, dollar, currency and crypto price widgets, and app usage widgets.
+- Notes and counter widgets, plus new designs for the other topics.
+- A rebuilt **My widgets** page and settings page.
+- More ways to edit a widget, and previews that sit in the middle of their boxes.
 
 ## What you get
 
@@ -36,7 +43,24 @@ WidGeon is an Android app for home screen widgets: clocks, calendars, quotes, sh
 - **Live editor** that draws the preview with the same renderer as the home screen.
 - Photo backgrounds, your own text and highlight colors, patterns, borders and a choice of what a tap does.
 - Optional Persian (Jalali) calendar and Persian digits.
-- Settings for the theme, motion, home page layout, defaults for new widgets and battery permissions.
+
+## Inside the app
+
+| Screen | What you can do |
+|---|---|
+| Home | Browse designs by topic and add one to your home screen |
+| Editor | Change design and size, colors, font and text, background or photo, and the tap action |
+| My widgets | See your placed widgets, filter by topic, edit, add a copy, shuffle the look and undo |
+| Settings | App look, home page, new widget defaults, permissions, widgets and prices, about |
+
+## Permissions
+
+| Permission | Why |
+|---|---|
+| Internet | Download gold and currency prices |
+| Usage access (optional, you turn it on) | Show the hours spent in each app |
+| Exact alarms | Keep clocks changing on the minute |
+| Run at startup | Keep widgets updating after a restart |
 
 ## Sizes
 
@@ -52,7 +76,7 @@ Not every topic comes in every size. Your launcher lists 44 widgets in total.
 2. Double-click it. If Windows SmartScreen stops it, choose **More info**, then **Run anyway**.
 3. Accept the Android SDK license and press **Build APK**.
 
-The builder installs Java 17, the Android SDK and Gradle 8.13 into `%LOCALAPPDATA%\WidgeonBuilder`, builds a signed APK and puts `Widgeon-0.3.0.apk` on your desktop. You need 64-bit Windows 10 or 11, an internet connection and 6 GB of free space. With a phone connected over USB and USB debugging on, **Install on phone** installs it for you.
+The builder installs Java 17, the Android SDK and Gradle 8.13 into `%LOCALAPPDATA%\WidgeonBuilder`, builds a signed APK and puts `Widgeon-0.2.5.apk` on your desktop. You need 64-bit Windows 10 or 11, an internet connection and 6 GB of free space. With a phone connected over USB and USB debugging on, **Install on phone** installs it for you.
 
 Keep the `signing` folder inside `WidgeonBuilder`. A new version only installs over the old one when it is signed with the same key.
 
@@ -66,7 +90,7 @@ Open WidGeon, pick a design and tap **Add to home screen**. You can also long-pr
 - Gold and currency prices come from the public feed of [tgju.org](https://www.tgju.org). It is not an official API, so it can change or stop.
 - App usage widgets need you to allow usage access. The numbers stay on your phone.
 - The app uses the `USE_EXACT_ALARM` permission. Google Play accepts it only for clock, alarm and calendar apps.
-- The current version is 0.3.0. If something breaks, [open an issue](https://github.com/iMaBoLi/WidGeon/issues).
+- The current version is 0.2.5. If something breaks, [open an issue](https://github.com/iMaBoLi/WidGeon/issues).
 
 ## Project layout
 
