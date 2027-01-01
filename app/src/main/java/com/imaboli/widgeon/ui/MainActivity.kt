@@ -131,7 +131,7 @@ private fun ComponentActivity.WidgeonApp(settings: AppSettings) {
                         if (!Pinning.pin(this@WidgeonApp, kind, style)) {
                             val how = if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) "On this Android version" else "With this launcher"
                             scope.launch {
-                                snackbar.showSnackbar("$how, long-press the home screen, open Widgets and choose Widgeon.")
+                                snackbar.showSnackbar("$how, long-press the home screen, open Widgets and choose WidGeon.")
                             }
                         }
                     },

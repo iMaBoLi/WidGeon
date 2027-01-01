@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Widgeon</string>
+    <string name="app_name">WidGeon</string>
     <string name="desc_clock">Clock</string>
     <string name="widget_clock_small">Clock 2×2</string>
     <string name="widget_clock_wide">Clock 4×2</string>

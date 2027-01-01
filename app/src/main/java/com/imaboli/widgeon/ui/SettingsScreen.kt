@@ -75,7 +75,7 @@ fun SettingsScreen(settings: AppSettings) {
         SecondaryButton("Refresh all widgets", Modifier.fillMaxWidth()) { WidgetUpdater.updateAll(context) }
 
         Text(
-            "Widgeon version ${BuildConfig.VERSION_NAME}",
+            "WidGeon version ${BuildConfig.VERSION_NAME}",
             style = MaterialTheme.typography.bodySmall,
             textAlign = TextAlign.Center,
             modifier = Modifier.fillMaxWidth().padding(vertical = 24.dp),

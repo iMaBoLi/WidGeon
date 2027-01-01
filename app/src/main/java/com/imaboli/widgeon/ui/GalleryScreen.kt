@@ -47,12 +47,10 @@ fun GalleryScreen(settings: AppSettings, onOpen: (Design) -> Unit) {
     }
     val animate = LocalAnimate.current
 
+    val header = rememberHeaderIntro()
+
     Column(Modifier.fillMaxSize()) {
-        Text(
-            "Widgets",
-            style = MaterialTheme.typography.headlineLarge,
-            modifier = Modifier.padding(horizontal = 20.dp, vertical = 8.dp),
-        )
+        HomeHeader(header)
         LazyRow(
             contentPadding = PaddingValues(horizontal = 16.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
