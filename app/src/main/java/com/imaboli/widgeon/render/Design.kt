@@ -18,7 +18,7 @@ class Design(val id: String, val title: String, val topic: Topic, val draw: Scen
 
 object Designs {
     val all: List<Design> by lazy {
-        clockDesigns + calendarDesigns + textDesigns + shapeDesigns + batteryDesigns + countdownDesigns +
+        clockDesigns + calendarDesigns + textDesigns + shapeDesigns + batteryDesigns + countdownDesigns + extraDesigns +
             moonDesigns + worldDesigns + progressDesigns + deviceDesigns + greetingDesigns
     }
 
