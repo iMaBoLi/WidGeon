@@ -1,13 +1,13 @@
 package com.imaboli.widgeon.fonts
 
 enum class FontGroup(val title: String, val persian: Boolean) {
-    PERSIAN_MODERN("فارسی مدرن", true),
-    CALLIGRAPHY("خوشنویسی", true),
-    MODERN("مینیمال", false),
-    DISPLAY("نمایشی", false),
-    CLASSIC("کلاسیک", false),
-    HANDWRITING("دست‌نویس", false),
-    TECH("دیجیتال و رترو", false),
+    PERSIAN_MODERN("Arabic & Persian", true),
+    CALLIGRAPHY("Calligraphy", true),
+    MODERN("Minimal", false),
+    DISPLAY("Display", false),
+    CLASSIC("Classic", false),
+    HANDWRITING("Handwriting", false),
+    TECH("Digital & retro", false),
 }
 
 data class WidgetFont(val id: String, val label: String, val group: FontGroup) {
@@ -16,8 +16,8 @@ data class WidgetFont(val id: String, val label: String, val group: FontGroup) {
 
 object FontCatalog {
     val all: List<WidgetFont> = listOf(
-        WidgetFont("vazirmatn", "وزیرمتن", FontGroup.PERSIAN_MODERN),
-        WidgetFont("lalezar", "لاله‌زار", FontGroup.PERSIAN_MODERN),
+        WidgetFont("vazirmatn", "Vazirmatn", FontGroup.PERSIAN_MODERN),
+        WidgetFont("lalezar", "Lalezar", FontGroup.PERSIAN_MODERN),
         WidgetFont("cairo", "Cairo", FontGroup.PERSIAN_MODERN),
         WidgetFont("tajawal", "Tajawal", FontGroup.PERSIAN_MODERN),
         WidgetFont("baloobhaijaan2", "Baloo Bhaijaan", FontGroup.PERSIAN_MODERN),
@@ -33,17 +33,17 @@ object FontCatalog {
         WidgetFont("vibes", "Vibes", FontGroup.PERSIAN_MODERN),
         WidgetFont("qahiri", "Qahiri", FontGroup.PERSIAN_MODERN),
         WidgetFont("blaka", "Blaka", FontGroup.PERSIAN_MODERN),
-        WidgetFont("amiri", "امیری", FontGroup.CALLIGRAPHY),
-        WidgetFont("markazitext", "مرکزی", FontGroup.CALLIGRAPHY),
-        WidgetFont("mirza", "میرزا", FontGroup.CALLIGRAPHY),
+        WidgetFont("amiri", "Amiri", FontGroup.CALLIGRAPHY),
+        WidgetFont("markazitext", "Markazi", FontGroup.CALLIGRAPHY),
+        WidgetFont("mirza", "Mirza", FontGroup.CALLIGRAPHY),
         WidgetFont("rakkas", "Rakkas", FontGroup.CALLIGRAPHY),
         WidgetFont("lateef", "Lateef", FontGroup.CALLIGRAPHY),
-        WidgetFont("gulzar", "گلزار (نستعلیق)", FontGroup.CALLIGRAPHY),
+        WidgetFont("gulzar", "Gulzar (Nastaliq)", FontGroup.CALLIGRAPHY),
         WidgetFont("reemkufi", "Reem Kufi", FontGroup.CALLIGRAPHY),
-        WidgetFont("arefruqaa", "عارف رقعه", FontGroup.CALLIGRAPHY),
+        WidgetFont("arefruqaa", "Aref Ruqaa", FontGroup.CALLIGRAPHY),
         WidgetFont("harmattan", "Harmattan", FontGroup.CALLIGRAPHY),
         WidgetFont("kufam", "Kufam", FontGroup.CALLIGRAPHY),
-        WidgetFont("katibeh", "کتیبه", FontGroup.CALLIGRAPHY),
+        WidgetFont("katibeh", "Katibeh", FontGroup.CALLIGRAPHY),
         WidgetFont("poppins", "Poppins", FontGroup.MODERN),
         WidgetFont("montserrat", "Montserrat", FontGroup.MODERN),
         WidgetFont("raleway", "Raleway", FontGroup.MODERN),
