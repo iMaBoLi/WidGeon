@@ -251,5 +251,159 @@
                 android:name="android.appwidget.provider"
                 android:resource="@xml/widget_countdown_wide" />
         </receiver>
+        <receiver
+            android:name=".widget.MoonSmallWidget"
+            android:exported="false"
+            android:label="@string/widget_moon_small">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_moon_small" />
+        </receiver>
+        <receiver
+            android:name=".widget.MoonWideWidget"
+            android:exported="false"
+            android:label="@string/widget_moon_wide">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_moon_wide" />
+        </receiver>
+        <receiver
+            android:name=".widget.MoonLargeWidget"
+            android:exported="false"
+            android:label="@string/widget_moon_large">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_moon_large" />
+        </receiver>
+        <receiver
+            android:name=".widget.WorldSmallWidget"
+            android:exported="false"
+            android:label="@string/widget_world_small">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_world_small" />
+        </receiver>
+        <receiver
+            android:name=".widget.WorldWideWidget"
+            android:exported="false"
+            android:label="@string/widget_world_wide">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_world_wide" />
+        </receiver>
+        <receiver
+            android:name=".widget.WorldLargeWidget"
+            android:exported="false"
+            android:label="@string/widget_world_large">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_world_large" />
+        </receiver>
+        <receiver
+            android:name=".widget.ProgressSmallWidget"
+            android:exported="false"
+            android:label="@string/widget_progress_small">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_progress_small" />
+        </receiver>
+        <receiver
+            android:name=".widget.ProgressWideWidget"
+            android:exported="false"
+            android:label="@string/widget_progress_wide">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_progress_wide" />
+        </receiver>
+        <receiver
+            android:name=".widget.ProgressLargeWidget"
+            android:exported="false"
+            android:label="@string/widget_progress_large">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_progress_large" />
+        </receiver>
+        <receiver
+            android:name=".widget.DeviceSmallWidget"
+            android:exported="false"
+            android:label="@string/widget_device_small">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_device_small" />
+        </receiver>
+        <receiver
+            android:name=".widget.DeviceWideWidget"
+            android:exported="false"
+            android:label="@string/widget_device_wide">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_device_wide" />
+        </receiver>
+        <receiver
+            android:name=".widget.GreetingSmallWidget"
+            android:exported="false"
+            android:label="@string/widget_greeting_small">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_greeting_small" />
+        </receiver>
+        <receiver
+            android:name=".widget.GreetingWideWidget"
+            android:exported="false"
+            android:label="@string/widget_greeting_wide">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_greeting_wide" />
+        </receiver>
+        <receiver
+            android:name=".widget.GreetingStripWidget"
+            android:exported="false"
+            android:label="@string/widget_greeting_strip">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_greeting_strip" />
+        </receiver>
     </application>
 </manifest>

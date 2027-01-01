@@ -24,4 +24,23 @@
     <string name="desc_countdown">Countdown</string>
     <string name="widget_countdown_small">Countdown 2×2</string>
     <string name="widget_countdown_wide">Countdown 4×2</string>
+    <string name="desc_moon">Moon</string>
+    <string name="widget_moon_small">Moon 2×2</string>
+    <string name="widget_moon_wide">Moon 4×2</string>
+    <string name="widget_moon_large">Moon 4×4</string>
+    <string name="desc_world">World clock</string>
+    <string name="widget_world_small">World clock 2×2</string>
+    <string name="widget_world_wide">World clock 4×2</string>
+    <string name="widget_world_large">World clock 4×4</string>
+    <string name="desc_progress">Progress</string>
+    <string name="widget_progress_small">Progress 2×2</string>
+    <string name="widget_progress_wide">Progress 4×2</string>
+    <string name="widget_progress_large">Progress 4×4</string>
+    <string name="desc_device">Device</string>
+    <string name="widget_device_small">Device 2×2</string>
+    <string name="widget_device_wide">Device 4×2</string>
+    <string name="desc_greeting">Greeting</string>
+    <string name="widget_greeting_small">Greeting 2×2</string>
+    <string name="widget_greeting_wide">Greeting 4×2</string>
+    <string name="widget_greeting_strip">Greeting 4×1</string>
 </resources>

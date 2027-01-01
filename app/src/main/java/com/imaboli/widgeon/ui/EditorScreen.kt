@@ -124,12 +124,20 @@ fun EditorScreen(
                     }
                 }
             }
-            if (design.topic == Topic.TEXT || design.topic == Topic.SHAPE || design.topic == Topic.COUNTDOWN) {
+            if (design.topic == Topic.TEXT || design.topic == Topic.SHAPE || design.topic == Topic.COUNTDOWN || design.topic == Topic.GREETING) {
                 OutlinedTextField(
                     value = style.text,
                     onValueChange = { update(style.copy(text = it.take(120))) },
                     shape = TileShape,
-                    label = { Text(if (design.topic == Topic.COUNTDOWN) "Occasion (e.g. until my birthday)" else "Your text") },
+                    label = {
+                        Text(
+                            when (design.topic) {
+                                Topic.COUNTDOWN -> "Occasion (e.g. until my birthday)"
+                                Topic.GREETING -> "Your name"
+                                else -> "Your text"
+                            },
+                        )
+                    },
                     supportingText = { Text("Leave empty to show the suggested text") },
                     modifier = Modifier.fillMaxWidth(),
                 )
@@ -155,8 +163,8 @@ fun EditorScreen(
                 }
             }
             Toggle("Persian digits", style.persianDigits) { update(style.copy(persianDigits = it)) }
-            if (design.topic == Topic.CLOCK) Toggle("24-hour clock", style.use24h) { update(style.copy(use24h = it)) }
-            if (design.topic == Topic.CLOCK || design.topic == Topic.CALENDAR) {
+            if (design.topic in listOf(Topic.CLOCK, Topic.WORLD, Topic.DEVICE, Topic.GREETING)) Toggle("24-hour clock", style.use24h) { update(style.copy(use24h = it)) }
+            if (design.topic in listOf(Topic.CLOCK, Topic.CALENDAR, Topic.PROGRESS, Topic.GREETING)) {
                 Toggle("Persian (Jalali) calendar", style.jalali) { update(style.copy(jalali = it)) }
             }
         }

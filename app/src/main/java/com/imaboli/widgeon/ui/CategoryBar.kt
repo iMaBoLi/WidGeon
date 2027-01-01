@@ -55,6 +55,11 @@ val Topic.look: TopicLook
         Topic.SHAPE -> TopicLook(R.drawable.ic_cat_shape, Color(0xFFFF8AD0))
         Topic.BATTERY -> TopicLook(R.drawable.ic_cat_battery, Color(0xFF7EE38F))
         Topic.COUNTDOWN -> TopicLook(R.drawable.ic_cat_countdown, Color(0xFF5FD4F4))
+        Topic.MOON -> TopicLook(R.drawable.ic_cat_moon, Color(0xFFB8C4FF))
+        Topic.WORLD -> TopicLook(R.drawable.ic_cat_world, Color(0xFF6FE3D6))
+        Topic.PROGRESS -> TopicLook(R.drawable.ic_cat_progress, Color(0xFFFFA878))
+        Topic.DEVICE -> TopicLook(R.drawable.ic_cat_device, Color(0xFFC5E86C))
+        Topic.GREETING -> TopicLook(R.drawable.ic_cat_greeting, Color(0xFFFFE27A))
     }
 
 /** Dark ink that reads on every category colour. */
