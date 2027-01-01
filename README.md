@@ -2,13 +2,13 @@
 
 <img src="docs/hero.svg" alt="WidGeon: one clock widget cycling through different fonts, colors and layouts" width="100%">
 
-[![Windows builder](https://img.shields.io/badge/Windows_builder-0.1.0-F4C55C?style=for-the-badge&labelColor=0B2027)](https://github.com/iMaBoLi/WidGeon/releases/latest)
+[![Windows builder](https://img.shields.io/badge/Windows_builder-0.2.0-F4C55C?style=for-the-badge&labelColor=0B2027)](https://github.com/iMaBoLi/WidGeon/releases/latest)
 ![Android 6.0+](https://img.shields.io/badge/Android-6.0%2B-1F8A70?style=for-the-badge&labelColor=0B2027)
 ![Kotlin and Jetpack Compose](https://img.shields.io/badge/Kotlin-Jetpack_Compose-A9CBDD?style=for-the-badge&labelColor=0B2027)
 
 </div>
 
-Widgeon (a kind of duck) is an Android app for home screen widgets: clocks, calendars, quotes, shapes, battery and countdowns, each with the font and colors you choose.
+WidGeon is an Android app for home screen widgets: clocks, calendars, quotes, shapes, battery, countdowns, moon, world clock, time progress, device status and greetings, each with the font and colors you choose.
 
 ## What you get
 
@@ -20,12 +20,18 @@ Widgeon (a kind of duck) is an Android app for home screen widgets: clocks, cale
 | Shapes | 7 | Waves, star, sunrise, heart, tiles |
 | Battery | 4 | Ring, classic cell, big number, steps |
 | Countdown | 3 | Big countdown, ring, day ticket |
+| Moon | 4 | Moon phase, night sky, halo, to full moon |
+| World clock | 4 | Four cities, city list, four dials, Tehran |
+| Progress | 4 | Time bars, time rings, day so far, week blocks |
+| Device | 4 | Storage, memory, phone overview, next alarm |
+| Greeting | 3 | Hello, sun and moon, hello with time |
 
 - **83 fonts** in 7 groups, including Arabic, Persian and calligraphy faces.
-- **22 palettes**, used by both the widgets and the app theme.
+- **23 palettes**, used by both the widgets and the app theme.
 - **7 background shapes**: rounded, sharp, pill, circle, leaf, ticket or none, with adjustable opacity.
 - **Live editor** that draws the preview with the same renderer as the home screen.
 - Optional Persian (Jalali) calendar and Persian digits.
+- Settings for the theme, motion, home page layout, defaults for new widgets and battery permissions.
 
 ## Sizes
 
@@ -33,7 +39,7 @@ Widgeon (a kind of duck) is an Android app for home screen widgets: clocks, cale
 <img src="docs/sizes.svg" alt="The same home screen with a 2×2, 4×2, 4×4 and 4×1 widget" width="100%">
 </div>
 
-Not every topic comes in every size. Your launcher lists 18 widgets in total.
+Not every topic comes in every size. Your launcher lists 32 widgets in total.
 
 ## Build it on Windows
 
@@ -41,19 +47,19 @@ Not every topic comes in every size. Your launcher lists 18 widgets in total.
 2. Double-click it. If Windows SmartScreen stops it, choose **More info**, then **Run anyway**.
 3. Accept the Android SDK license and press **Build APK**.
 
-The builder installs Java 17, the Android SDK and Gradle 8.13 into `%LOCALAPPDATA%\WidgeonBuilder`, builds a signed APK and puts `Widgeon-0.1.0.apk` on your desktop. You need 64-bit Windows 10 or 11, an internet connection and 6 GB of free space. With a phone connected over USB and USB debugging on, **Install on phone** installs it for you.
+The builder installs Java 17, the Android SDK and Gradle 8.13 into `%LOCALAPPDATA%\WidgeonBuilder`, builds a signed APK and puts `Widgeon-0.2.0.apk` on your desktop. You need 64-bit Windows 10 or 11, an internet connection and 6 GB of free space. With a phone connected over USB and USB debugging on, **Install on phone** installs it for you.
 
 Keep the `signing` folder inside `WidgeonBuilder`. A new version only installs over the old one when it is signed with the same key.
 
 ## Add a widget
 
-Open Widgeon, pick a design and tap **Add to home screen**. You can also long-press the home screen, open **Widgets** and choose Widgeon. Tap a placed widget to change how it looks. Adding from inside the app needs Android 8 or newer and a launcher that supports it.
+Open WidGeon, pick a design and tap **Add to home screen**. You can also long-press the home screen, open **Widgets** and choose WidGeon. Tap a placed widget to change how it looks. Adding from inside the app needs Android 8 or newer and a launcher that supports it.
 
 ## Good to know
 
-- Clocks update every minute without waking a sleeping phone. If your phone stops background apps, remove the battery restriction for Widgeon.
+- Clocks update every minute without waking a sleeping phone. If your phone stops background apps, remove the battery restriction for WidGeon.
 - The app uses the `USE_EXACT_ALARM` permission. Google Play accepts it only for clock, alarm and calendar apps.
-- 0.1.0 is the first release. If something breaks, [open an issue](https://github.com/iMaBoLi/WidGeon/issues).
+- The current version is 0.2.0. If something breaks, [open an issue](https://github.com/iMaBoLi/WidGeon/issues).
 
 ## Project layout
 
