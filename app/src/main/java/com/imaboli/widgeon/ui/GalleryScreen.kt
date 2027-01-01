@@ -25,7 +25,7 @@ import kotlinx.coroutines.delay
 
 @Composable
 fun GalleryScreen(settings: AppSettings, onOpen: (Design) -> Unit) {
-    var topic by rememberSaveable { mutableStateOf(Topic.CLOCK) }
+    var topic by rememberSaveable { mutableStateOf(settings.startTopic) }
     // The entrance plays when a topic is shown, not every time a card scrolls back into view.
     var settled by remember { mutableStateOf<Topic?>(null) }
     LaunchedEffect(topic) {
@@ -37,7 +37,7 @@ fun GalleryScreen(settings: AppSettings, onOpen: (Design) -> Unit) {
     val designs = Designs.of(topic)
 
     LazyVerticalGrid(
-        columns = GridCells.Adaptive(150.dp),
+        columns = if (settings.columns == 0) GridCells.Adaptive(150.dp) else GridCells.Fixed(settings.columns),
         modifier = Modifier.fillMaxSize(),
         contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = LocalBottomSpace.current),
         horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -55,7 +55,14 @@ fun GalleryScreen(settings: AppSettings, onOpen: (Design) -> Unit) {
             ) { onOpen(first) }
         }
         itemsIndexed(designs, key = { _, design -> design.id }) { index, design ->
-            DesignCard(design, settings, Modifier.settleIn(index + 1, intro)) { onOpen(design) }
+            DesignCard(
+                design,
+                settings,
+                Modifier.settleIn(index + 1, intro),
+                // A single column is wide enough for the 4×2 shape.
+                if (settings.columns == 1) WidgetSize.WIDE else WidgetSize.SMALL,
+                settings.showNames,
+            ) { onOpen(design) }
         }
     }
 }
