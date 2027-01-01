@@ -96,71 +96,78 @@ private fun ComponentActivity.WidgeonApp(settings: AppSettings) {
             SnackbarHost(snackbar, Modifier.padding(bottom = if (editing == null) NAV_SPACE else 0.dp))
         },
     ) { padding ->
-        Box(Modifier.fillMaxSize().padding(padding)) {
-        CompositionLocalProvider(LocalBottomSpace provides if (editing == null) NAV_SPACE else 16.dp) {
-        AnimatedContent(
-            targetState = tab to editing,
-            modifier = Modifier.fillMaxSize(),
-            transitionSpec = {
-                if (!animate) {
-                    EnterTransition.None togetherWith ExitTransition.None
-                } else if (initialState.second != targetState.second) {
-                    // Opening the editor grows from the gallery; closing shrinks back.
-                    (fadeIn(tween(260)) + scaleIn(tween(260), initialScale = 0.9f)) togetherWith
-                        (fadeOut(tween(160)) + scaleOut(tween(160), targetScale = 1.04f))
-                } else {
-                    // Later tabs enter from the right.
-                    val direction = if (targetState.first.ordinal > initialState.first.ordinal) 1 else -1
-                    (slideInHorizontally(tween(280)) { direction * it / 5 } + fadeIn(tween(280))) togetherWith
-                        (slideOutHorizontally(tween(180)) { -direction * it / 5 } + fadeOut(tween(180)))
-                }
-            },
-            label = "screen",
-        ) { (shownTab, designId) ->
-            if (designId != null) {
-                val design = Designs.get(designId)
-                val kinds = WidgetKind.of(design.topic)
-                EditorScreen(
-                    initial = settings.newStyle(design),
-                    sizes = kinds.map { it.size },
-                    fixedSize = kinds.first().size,
-                    actionLabel = "Add to home screen",
-                    onBack = { editing = null },
-                    onDone = { style, size ->
-                        val kind = kinds.first { it.size == size }
-                        if (!Pinning.pin(this@WidgeonApp, kind, style)) {
-                            val how = if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) "On this Android version" else "With this launcher"
-                            scope.launch {
-                                snackbar.showSnackbar("$how, long-press the home screen, open Widgets and choose WidGeon.")
+        Box(Modifier.fillMaxSize()) {
+            AmbientBackground(settings.backgroundGlow)
+            Box(Modifier.fillMaxSize().padding(padding)) {
+                CompositionLocalProvider(LocalBottomSpace provides if (editing == null) NAV_SPACE else 16.dp) {
+                    AnimatedContent(
+                        targetState = tab to editing,
+                        modifier = Modifier.fillMaxSize(),
+                        transitionSpec = {
+                            if (!animate) {
+                                EnterTransition.None togetherWith ExitTransition.None
+                            } else if (initialState.second != targetState.second) {
+                                // The editor rises from below; closing it lets the gallery come forward again.
+                                val opening = targetState.second != null
+                                (fadeIn(tween(240)) + scaleIn(spring(0.72f, 260f), initialScale = if (opening) 0.82f else 1.08f) +
+                                    slideInVertically(spring(0.75f, 260f)) { if (opening) it / 4 else 0 }) togetherWith
+                                    (fadeOut(tween(160)) + scaleOut(tween(160), targetScale = if (opening) 1.08f else 0.86f))
+                            } else {
+                                // Later tabs swing in from the right, earlier ones from the left.
+                                val direction = if (targetState.first.ordinal > initialState.first.ordinal) 1 else -1
+                                (slideInHorizontally(spring(0.78f, 300f)) { direction * it / 2 } + fadeIn(tween(260)) +
+                                    scaleIn(tween(320), initialScale = 0.9f)) togetherWith
+                                    (slideOutHorizontally(tween(200)) { -direction * it / 3 } + fadeOut(tween(160)) +
+                                        scaleOut(tween(200), targetScale = 0.94f))
+                            }
+                        },
+                        label = "screen",
+                    ) { (shownTab, designId) ->
+                        if (designId != null) {
+                            val design = Designs.get(designId)
+                            val kinds = WidgetKind.of(design.topic)
+                            EditorScreen(
+                                initial = settings.newStyle(design),
+                                sizes = kinds.map { it.size },
+                                fixedSize = kinds.first().size,
+                                actionLabel = "Add to home screen",
+                                onBack = { editing = null },
+                                onDone = { style, size ->
+                                    val kind = kinds.first { it.size == size }
+                                    if (!Pinning.pin(this@WidgeonApp, kind, style)) {
+                                        val how = if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) "On this Android version" else "With this launcher"
+                                        scope.launch {
+                                            snackbar.showSnackbar("$how, long-press the home screen, open Widgets and choose WidGeon.")
+                                        }
+                                    }
+                                },
+                            )
+                        } else {
+                            saved.SaveableStateProvider(shownTab.name) {
+                                when (shownTab) {
+                                    Tab.GALLERY -> GalleryScreen(settings) { editing = it.id }
+                                    Tab.MINE -> MyWidgetsScreen(settings) { tab = Tab.GALLERY }
+                                    Tab.FONTS -> FontsScreen(settings)
+                                    Tab.SETTINGS -> SettingsScreen(settings)
+                                }
                             }
                         }
-                    },
-                )
-            } else {
-                saved.SaveableStateProvider(shownTab.name) {
-                    when (shownTab) {
-                        Tab.GALLERY -> GalleryScreen(settings) { editing = it.id }
-                        Tab.MINE -> MyWidgetsScreen(settings) { tab = Tab.GALLERY }
-                        Tab.FONTS -> FontsScreen(settings)
-                        Tab.SETTINGS -> SettingsScreen(settings)
                     }
                 }
+                AnimatedVisibility(
+                    visible = editing == null,
+                    modifier = Modifier.align(Alignment.BottomCenter),
+                    enter = if (animate) slideInVertically(spring(0.7f, 300f)) { it } + fadeIn() else EnterTransition.None,
+                    exit = if (animate) slideOutVertically(tween(180)) { it } + fadeOut(tween(180)) else ExitTransition.None,
+                ) {
+                    FloatingNavBar(
+                        items = Tab.values().map { NavItem(it.title, it.icon) },
+                        selected = tab.ordinal,
+                        haptics = settings.haptics,
+                        onSelect = { tab = Tab.values()[it] },
+                    )
+                }
             }
-        }
-        }
-        AnimatedVisibility(
-            visible = editing == null,
-            modifier = Modifier.align(Alignment.BottomCenter),
-            enter = if (animate) slideInVertically(spring(0.7f, 300f)) { it } + fadeIn() else EnterTransition.None,
-            exit = if (animate) slideOutVertically(tween(180)) { it } + fadeOut(tween(180)) else ExitTransition.None,
-        ) {
-            FloatingNavBar(
-                items = Tab.values().map { NavItem(it.title, it.icon) },
-                selected = tab.ordinal,
-                haptics = settings.haptics,
-                onSelect = { tab = Tab.values()[it] },
-            )
-        }
         }
     }
 }

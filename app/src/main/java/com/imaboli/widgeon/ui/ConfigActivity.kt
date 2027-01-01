@@ -42,6 +42,7 @@ class ConfigActivity : ComponentActivity() {
         setContent {
             WidgeonTheme(settings) {
                 Surface {
+                    AmbientBackground(settings.backgroundGlow)
                     EditorScreen(
                         initial = initial,
                         sizes = emptyList(),

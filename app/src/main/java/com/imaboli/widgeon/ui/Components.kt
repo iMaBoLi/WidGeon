@@ -4,7 +4,6 @@ import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.clickable
@@ -79,7 +78,7 @@ fun Modifier.bouncyClick(label: String? = null, shape: Shape = RectangleShape, o
     val pressed by interaction.collectIsPressedAsState()
     val animate = LocalAnimate.current
     val scale by animateFloatAsState(
-        if (pressed && animate) 0.95f else 1f,
+        if (pressed && animate) 0.94f else 1f,
         spring(Spring.DampingRatioMediumBouncy, Spring.StiffnessMedium),
         label = "press",
     )
@@ -95,12 +94,14 @@ fun Modifier.settleIn(index: Int, play: Boolean): Modifier = composed {
     LaunchedEffect(Unit) {
         if (progress.value < 1f) {
             delay(index.coerceAtMost(8) * 45L)
-            progress.animateTo(1f, tween(380))
+            progress.animateTo(1f, spring(0.62f, 220f))
         }
     }
     graphicsLayer {
-        alpha = progress.value
-        translationY = (1f - progress.value) * 28.dp.toPx()
-        rotationZ = (1f - progress.value) * if (index % 2 == 0) -4f else 4f
+        alpha = progress.value.coerceIn(0f, 1f)
+        translationY = (1f - progress.value) * 56.dp.toPx()
+        rotationZ = (1f - progress.value) * if (index % 2 == 0) -7f else 7f
+        scaleX = 0.78f + 0.22f * progress.value
+        scaleY = 0.78f + 0.22f * progress.value
     }
 }

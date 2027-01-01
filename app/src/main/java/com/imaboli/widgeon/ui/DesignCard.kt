@@ -68,7 +68,7 @@ fun DesignCard(
             WidgetPreview(
                 settings.newStyle(design),
                 size,
-                Modifier.fillMaxWidth(),
+                Modifier.fillMaxWidth().floating(settings.floatingWidgets, design.id.hashCode()),
                 if (showName) null else design.title,
             )
         }

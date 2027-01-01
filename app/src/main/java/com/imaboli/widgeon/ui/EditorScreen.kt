@@ -101,7 +101,7 @@ fun EditorScreen(
                 WidgetSize.LARGE -> Modifier.size(204.dp)
                 else -> Modifier.fillMaxWidth().heightIn(max = 204.dp)
             }
-            WidgetPreview(style, size, width, "${design.title} preview")
+            WidgetPreview(style, size, width.popOnChange(listOf(style.designId, style.paletteId, style.fontId, style.shape, size)), "${design.title} preview")
         }
 
         Column(
