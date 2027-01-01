@@ -11,6 +11,7 @@ import com.imaboli.widgeon.render.BackShape
 import com.imaboli.widgeon.render.Design
 import com.imaboli.widgeon.render.Designs
 import com.imaboli.widgeon.render.Palettes
+import com.imaboli.widgeon.render.TapAction
 import com.imaboli.widgeon.render.Topic
 import com.imaboli.widgeon.render.WidgetStyle
 import kotlin.properties.ReadWriteProperty
@@ -137,6 +138,8 @@ class AppSettings private constructor(context: Context) {
             persianDigits = persianDigits && (defaultFont.isEmpty() || FontCatalog.get(defaultFont).group.persian),
             use24h = use24h,
             jalali = jalali,
+            tap = if (design.topic == Topic.COUNTER) TapAction.COUNT else TapAction.EDIT,
+            goal = 8,
         )
     }
 

@@ -186,6 +186,16 @@ private fun DesignTab(
         )
     }
     if (design.topic == Topic.COUNTDOWN) DateButton(style, update)
+    if (design.topic == Topic.COUNTER) {
+        Section("Daily goal: ${style.goal}") {
+            Slider(
+                value = style.goal.toFloat(),
+                onValueChange = { update(style.copy(goal = it.toInt())) },
+                valueRange = 1f..30f,
+                modifier = Modifier.semantics { contentDescription = "Daily goal" },
+            )
+        }
+    }
 }
 
 @Composable
@@ -199,21 +209,30 @@ private fun ColorsTab(style: WidgetStyle, update: (WidgetStyle) -> Unit) {
 
 @Composable
 private fun TextTab(design: Design, style: WidgetStyle, update: (WidgetStyle) -> Unit) {
-    if (design.topic == Topic.TEXT || design.topic == Topic.SHAPE || design.topic == Topic.COUNTDOWN || design.topic == Topic.GREETING) {
+    if (design.topic == Topic.TEXT || design.topic == Topic.SHAPE || design.topic == Topic.COUNTDOWN || design.topic == Topic.GREETING ||
+        design.topic == Topic.NOTE || design.topic == Topic.COUNTER
+    ) {
         OutlinedTextField(
             value = style.text,
-            onValueChange = { update(style.copy(text = it.take(120))) },
+            onValueChange = { update(style.copy(text = it.take(240))) },
             shape = TileShape,
             label = {
                 Text(
                     when (design.topic) {
                         Topic.COUNTDOWN -> "Occasion (e.g. until my birthday)"
                         Topic.GREETING -> "Your name"
+                        Topic.NOTE -> "Your note, one item per line"
+                        Topic.COUNTER -> "What are you counting?"
                         else -> "Your text"
                     },
                 )
             },
-            supportingText = { Text("Leave empty to show the suggested text") },
+            supportingText = {
+                Text(
+                    if (design.topic == Topic.NOTE) "Start a line with x and a space to tick it off"
+                    else "Leave empty to show the suggested text",
+                )
+            },
             modifier = Modifier.fillMaxWidth(),
         )
     }
@@ -287,7 +306,7 @@ private fun BackgroundTab(style: WidgetStyle, update: (WidgetStyle) -> Unit) {
 private fun ActionsTab(design: Design, style: WidgetStyle, update: (WidgetStyle) -> Unit) {
     Section("When tapped on the home screen") {
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            TapAction.values().forEach { PillChip(it.title, it == style.tap) { update(style.copy(tap = it)) } }
+            TapAction.values().filter { it != TapAction.COUNT || design.topic == Topic.COUNTER }.forEach { PillChip(it.title, it == style.tap) { update(style.copy(tap = it)) } }
         }
         if (style.tap != TapAction.EDIT) {
             Text(

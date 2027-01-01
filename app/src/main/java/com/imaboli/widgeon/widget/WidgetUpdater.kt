@@ -44,7 +44,8 @@ object WidgetUpdater {
         ).takeIf { it > 0 } ?: kind.size.heightDp
 
         val density = context.resources.displayMetrics.density
-        val bitmap = Renderer.render(context, style, (widthDp * density).toInt(), (heightDp * density).toInt())
+        val data = Renderer.readData(context).copy(count = Counter.get(context, id))
+        val bitmap = Renderer.render(context, style, (widthDp * density).toInt(), (heightDp * density).toInt(), data)
 
         val views = RemoteViews(context.packageName, R.layout.widget_image)
         views.setImageViewBitmap(R.id.widget_image, bitmap)
@@ -59,6 +60,10 @@ object WidgetUpdater {
         if (action == TapAction.REFRESH) {
             val tick = Intent(context, TickReceiver::class.java).setAction(TickScheduler.ACTION_TICK)
             return PendingIntent.getBroadcast(context, 1, tick, flags)
+        }
+        if (action == TapAction.COUNT) {
+            val add = Intent(context, CountReceiver::class.java).putExtra(CountReceiver.EXTRA_ID, id)
+            return PendingIntent.getBroadcast(context, id, add, flags)
         }
         val target = when (action) {
             TapAction.ALARMS -> Intent(AlarmClock.ACTION_SHOW_ALARMS)

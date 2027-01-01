@@ -17,7 +17,10 @@ abstract class WidgetProvider : AppWidgetProvider() {
     }
 
     override fun onDeleted(context: Context, ids: IntArray) {
-        ids.forEach { StyleStore.delete(context, it) }
+        ids.forEach {
+            StyleStore.delete(context, it)
+            Counter.delete(context, it)
+        }
         TickScheduler.schedule(context)
     }
 

@@ -41,13 +41,14 @@ import com.imaboli.widgeon.render.Designs
 import com.imaboli.widgeon.render.Palettes
 import com.imaboli.widgeon.render.Topic
 import com.imaboli.widgeon.render.WidgetStyle
+import com.imaboli.widgeon.widget.Counter
 import com.imaboli.widgeon.widget.Pinning
 import com.imaboli.widgeon.widget.StyleStore
 import com.imaboli.widgeon.widget.WidgetKind
 import com.imaboli.widgeon.widget.WidgetSize
 import com.imaboli.widgeon.widget.WidgetUpdater
 
-private data class Placed(val id: Int, val kind: WidgetKind, val style: WidgetStyle)
+private data class Placed(val id: Int, val kind: WidgetKind, val style: WidgetStyle, val count: Int)
 
 /** The user's shelf: every widget on the home screen, live, with its actions under it. */
 @Composable
@@ -61,7 +62,7 @@ fun MyWidgetsScreen(settings: AppSettings, onBrowse: () -> Unit) {
         WidgetUpdater.widgetIds(context).mapNotNull { id ->
             val kind = manager.getAppWidgetInfo(id)?.let { WidgetKind.of(it.provider.className) } ?: return@mapNotNull null
             val style = StyleStore.load(context, id) ?: settings.newStyle(Designs.of(kind.topic).first())
-            Placed(id, kind, style)
+            Placed(id, kind, style, Counter.get(context, id))
         }
     }
     var filter by rememberSaveable { mutableStateOf<Topic?>(null) }
@@ -132,6 +133,11 @@ fun MyWidgetsScreen(settings: AppSettings, onBrowse: () -> Unit) {
                     )
                 },
                 onUndo = { undo.remove(widget.id)?.let { save(widget.id, it) } },
+                onZero = {
+                    Counter.set(context, widget.id, 0)
+                    WidgetUpdater.update(context, widget.id)
+                    version++
+                },
             )
         }
     }
@@ -146,6 +152,7 @@ private fun ShelfCard(
     onCopy: () -> Unit,
     onShuffle: () -> Unit,
     onUndo: () -> Unit,
+    onZero: () -> Unit,
 ) {
     val colors = MaterialTheme.colorScheme
     val design = Designs.get(widget.style.designId)
@@ -165,7 +172,7 @@ private fun ShelfCard(
         ) {
             // Square sizes are limited by the height of the stage, wide ones by its width.
             val fraction = if (size == WidgetSize.SMALL || size == WidgetSize.LARGE) 0.62f else 1f
-            WidgetPreview(widget.style, size, Modifier.fillMaxWidth(fraction), "${design.title} preview")
+            WidgetPreview(widget.style, size, Modifier.fillMaxWidth(fraction), "${design.title} preview", widget.count)
         }
         Column(Modifier.padding(horizontal = 6.dp)) {
             Text(design.title, style = MaterialTheme.typography.titleMedium)
@@ -182,6 +189,7 @@ private fun ShelfCard(
         Row(horizontalArrangement = Arrangement.Center, modifier = Modifier.fillMaxWidth()) {
             TextButton(onClick = onShuffle) { Text("Shuffle look") }
             if (canUndo) TextButton(onClick = onUndo) { Text("Undo shuffle") }
+            if (design.topic == Topic.COUNTER && widget.count > 0) TextButton(onClick = onZero) { Text("Reset count") }
         }
     }
 }

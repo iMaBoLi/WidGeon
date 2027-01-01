@@ -58,13 +58,20 @@ fun WidgetPreview(
     size: WidgetSize,
     modifier: Modifier = Modifier,
     description: String? = null,
+    count: Int? = null,
 ) {
     val context = LocalContext.current
     val density = LocalDensity.current.density
     val minute = rememberMinute()
-    val bitmap by produceState<ImageBitmap?>(null, style, size, minute, density) {
+    val bitmap by produceState<ImageBitmap?>(null, style, size, minute, density, count) {
         value = withContext(Dispatchers.Default) {
-            Renderer.render(context, style, (size.widthDp * density).toInt(), (size.heightDp * density).toInt())
+            Renderer.render(
+                context,
+                style,
+                (size.widthDp * density).toInt(),
+                (size.heightDp * density).toInt(),
+                Renderer.readData(context).copy(count = count),
+            )
                 .asImageBitmap()
         }
     }

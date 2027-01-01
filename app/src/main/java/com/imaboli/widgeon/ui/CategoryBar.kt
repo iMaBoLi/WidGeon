@@ -60,6 +60,8 @@ val Topic.look: TopicLook
         Topic.PROGRESS -> TopicLook(R.drawable.ic_cat_progress, Color(0xFFFFA878))
         Topic.DEVICE -> TopicLook(R.drawable.ic_cat_device, Color(0xFFC5E86C))
         Topic.GREETING -> TopicLook(R.drawable.ic_cat_greeting, Color(0xFFFFE27A))
+        Topic.NOTE -> TopicLook(R.drawable.ic_cat_note, Color(0xFFFFD88A))
+        Topic.COUNTER -> TopicLook(R.drawable.ic_cat_counter, Color(0xFF7FD8FF))
     }
 
 /** Dark ink that reads on every category colour. */

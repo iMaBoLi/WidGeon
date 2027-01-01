@@ -21,6 +21,8 @@ data class SceneData(
     val battery: Int,
     val charging: Boolean,
     val device: DeviceInfo = DeviceInfo(),
+    /** Today's tally of a counter widget, or null when there is no placed widget. */
+    val count: Int? = null,
 )
 
 /** One drawing pass: the canvas, the user's style and small drawing helpers. */

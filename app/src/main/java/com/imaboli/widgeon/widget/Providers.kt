@@ -63,3 +63,13 @@ class GreetingSmallWidget : WidgetProvider()
 class GreetingWideWidget : WidgetProvider()
 
 class GreetingStripWidget : WidgetProvider()
+
+class NoteSmallWidget : WidgetProvider()
+
+class NoteWideWidget : WidgetProvider()
+
+class NoteLargeWidget : WidgetProvider()
+
+class CounterSmallWidget : WidgetProvider()
+
+class CounterWideWidget : WidgetProvider()

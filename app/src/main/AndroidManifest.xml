@@ -64,6 +64,10 @@
         </receiver>
 
         <receiver
+            android:name=".widget.CountReceiver"
+            android:exported="false" />
+
+        <receiver
             android:name=".widget.PinReceiver"
             android:exported="false" />
 
@@ -418,6 +422,61 @@
             <meta-data
                 android:name="android.appwidget.provider"
                 android:resource="@xml/widget_greeting_strip" />
+        </receiver>
+        <receiver
+            android:name=".widget.NoteSmallWidget"
+            android:exported="false"
+            android:label="@string/widget_note_small">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_note_small" />
+        </receiver>
+        <receiver
+            android:name=".widget.NoteWideWidget"
+            android:exported="false"
+            android:label="@string/widget_note_wide">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_note_wide" />
+        </receiver>
+        <receiver
+            android:name=".widget.NoteLargeWidget"
+            android:exported="false"
+            android:label="@string/widget_note_large">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_note_large" />
+        </receiver>
+        <receiver
+            android:name=".widget.CounterSmallWidget"
+            android:exported="false"
+            android:label="@string/widget_counter_small">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_counter_small" />
+        </receiver>
+        <receiver
+            android:name=".widget.CounterWideWidget"
+            android:exported="false"
+            android:label="@string/widget_counter_wide">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_counter_wide" />
         </receiver>
     </application>
 </manifest>

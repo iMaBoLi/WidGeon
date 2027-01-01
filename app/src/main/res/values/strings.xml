@@ -43,4 +43,11 @@
     <string name="widget_greeting_small">Greeting 2×2</string>
     <string name="widget_greeting_wide">Greeting 4×2</string>
     <string name="widget_greeting_strip">Greeting 4×1</string>
+    <string name="desc_note">Notes</string>
+    <string name="widget_note_small">Notes 2×2</string>
+    <string name="widget_note_wide">Notes 4×2</string>
+    <string name="widget_note_large">Notes 4×4</string>
+    <string name="desc_counter">Counters</string>
+    <string name="widget_counter_small">Counters 2×2</string>
+    <string name="widget_counter_wide">Counters 4×2</string>
 </resources>

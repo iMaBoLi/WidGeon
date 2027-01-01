@@ -23,6 +23,7 @@ enum class BackPattern(val title: String) {
 /** What happens when a placed widget is tapped. */
 enum class TapAction(val title: String) {
     EDIT("Edit widget"),
+    COUNT("Add one"),
     REFRESH("Refresh"),
     ALARMS("Alarms"),
     CALENDAR("Calendar"),
@@ -52,6 +53,8 @@ data class WidgetStyle(
     val photo: String = "",
     val photoDim: Float = 0.35f,
     val tap: TapAction = TapAction.EDIT,
+    /** Daily target of a counter widget. */
+    val goal: Int = 8,
 ) {
     fun toJson(): String = JSONObject()
         .put("design", designId)
@@ -73,6 +76,7 @@ data class WidgetStyle(
         .put("photo", photo)
         .put("dim", photoDim.toDouble())
         .put("tap", tap.name)
+        .put("goal", goal)
         .toString()
 
     companion object {
@@ -98,6 +102,7 @@ data class WidgetStyle(
                 photo = o.optString("photo", ""),
                 photoDim = o.optDouble("dim", 0.35).toFloat(),
                 tap = TapAction.values().firstOrNull { it.name == o.optString("tap") } ?: TapAction.EDIT,
+                goal = o.optInt("goal", 8),
             )
         }.getOrNull()
     }
