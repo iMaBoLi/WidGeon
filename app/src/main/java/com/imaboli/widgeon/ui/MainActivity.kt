@@ -8,25 +8,28 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.annotation.DrawableRes
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
 import androidx.compose.animation.scaleOut
 import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Icon
-import androidx.compose.material3.NavigationBar
-import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -34,8 +37,9 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.unit.dp
 import com.imaboli.widgeon.R
 import com.imaboli.widgeon.render.Designs
 import com.imaboli.widgeon.ui.theme.LocalAnimate
@@ -64,6 +68,9 @@ class MainActivity : ComponentActivity() {
     }
 }
 
+/** Height the floating navigation bar covers at the bottom of the screen. */
+private val NAV_SPACE = 102.dp
+
 private enum class Tab(val title: String, @DrawableRes val icon: Int) {
     GALLERY("Widgets", R.drawable.ic_widgets),
     MINE("My widgets", R.drawable.ic_home),
@@ -85,25 +92,15 @@ private fun ComponentActivity.WidgeonApp(settings: AppSettings) {
     }
 
     Scaffold(
-        snackbarHost = { SnackbarHost(snackbar) },
-        bottomBar = {
-            if (editing == null) {
-                NavigationBar {
-                    Tab.values().forEach {
-                        NavigationBarItem(
-                            selected = it == tab,
-                            onClick = { tab = it },
-                            icon = { Icon(painterResource(it.icon), null) },
-                            label = { Text(it.title) },
-                        )
-                    }
-                }
-            }
+        snackbarHost = {
+            SnackbarHost(snackbar, Modifier.padding(bottom = if (editing == null) NAV_SPACE else 0.dp))
         },
     ) { padding ->
+        Box(Modifier.fillMaxSize().padding(padding)) {
+        CompositionLocalProvider(LocalBottomSpace provides if (editing == null) NAV_SPACE else 16.dp) {
         AnimatedContent(
             targetState = tab to editing,
-            modifier = Modifier.padding(padding),
+            modifier = Modifier.fillMaxSize(),
             transitionSpec = {
                 if (!animate) {
                     EnterTransition.None togetherWith ExitTransition.None
@@ -149,6 +146,21 @@ private fun ComponentActivity.WidgeonApp(settings: AppSettings) {
                     }
                 }
             }
+        }
+        }
+        AnimatedVisibility(
+            visible = editing == null,
+            modifier = Modifier.align(Alignment.BottomCenter),
+            enter = if (animate) slideInVertically(spring(0.7f, 300f)) { it } + fadeIn() else EnterTransition.None,
+            exit = if (animate) slideOutVertically(tween(180)) { it } + fadeOut(tween(180)) else ExitTransition.None,
+        ) {
+            FloatingNavBar(
+                items = Tab.values().map { NavItem(it.title, it.icon) },
+                selected = tab.ordinal,
+                haptics = settings.haptics,
+                onSelect = { tab = Tab.values()[it] },
+            )
+        }
         }
     }
 }

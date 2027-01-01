@@ -21,6 +21,7 @@ class AppSettings private constructor(context: Context) {
     private var themeState by mutableStateOf(prefs.getString("theme", "nova")!!)
     private var motionState by mutableStateOf(prefs.getBoolean("motion", true))
     private var digitsState by mutableStateOf(prefs.getBoolean("faDigits", false))
+    private var hapticsState by mutableStateOf(prefs.getBoolean("haptics", true))
     private var h24State by mutableStateOf(prefs.getBoolean("h24", true))
     private var jalaliState by mutableStateOf(prefs.getBoolean("jalali", false))
     private var fontState by mutableStateOf(prefs.getString("font", "")!!)
@@ -32,6 +33,10 @@ class AppSettings private constructor(context: Context) {
     var motion: Boolean
         get() = motionState
         set(value) { motionState = value; prefs.edit().putBoolean("motion", value).apply() }
+
+    var haptics: Boolean
+        get() = hapticsState
+        set(value) { hapticsState = value; prefs.edit().putBoolean("haptics", value).apply() }
 
     var persianDigits: Boolean
         get() = digitsState
