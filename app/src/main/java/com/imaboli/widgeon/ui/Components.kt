@@ -11,11 +11,13 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
 import androidx.compose.ui.draw.clip
@@ -67,8 +69,9 @@ fun WidgetPreview(
         }
     }
     // The box reserves the final space, so nothing jumps when the bitmap arrives.
-    Box(modifier.aspectRatio(size.widthDp.toFloat() / size.heightDp)) {
-        bitmap?.let { Image(it, description, contentScale = ContentScale.Fit) }
+    // The bitmap has its own dp size, so the image fills the box to stay centred in it.
+    Box(modifier.aspectRatio(size.widthDp.toFloat() / size.heightDp), contentAlignment = Alignment.Center) {
+        bitmap?.let { Image(it, description, Modifier.fillMaxSize(), contentScale = ContentScale.Fit) }
     }
 }
 
