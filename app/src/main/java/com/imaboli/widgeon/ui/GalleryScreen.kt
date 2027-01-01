@@ -9,12 +9,10 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.itemsIndexed
-import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -51,14 +49,7 @@ fun GalleryScreen(settings: AppSettings, onOpen: (Design) -> Unit) {
 
     Column(Modifier.fillMaxSize()) {
         HomeHeader(header)
-        LazyRow(
-            contentPadding = PaddingValues(horizontal = 16.dp),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            items(Topic.values().toList()) {
-                PillChip(it.title, it == topic) { topic = it }
-            }
-        }
+        CategoryBar(topic, { topic = it }, Modifier.padding(horizontal = 16.dp))
         Crossfade(topic, animationSpec = if (animate) tween(220) else snap(), label = "topic") { shown ->
             LazyVerticalGrid(
                 columns = GridCells.Adaptive(150.dp),
