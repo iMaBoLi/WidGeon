@@ -1,0 +1,253 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-feature android:name="android.software.app_widgets" android:required="true" />
+
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- Minute-accurate clock widgets. -->
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" android:maxSdkVersion="32" />
+    <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
+
+    <application
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Widgeon">
+
+        <activity
+            android:name=".ui.MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".ui.ConfigActivity"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:taskAffinity="">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />
+            </intent-filter>
+        </activity>
+
+        <receiver
+            android:name=".widget.TickReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.app.action.SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED" />
+            </intent-filter>
+        </receiver>
+
+        <receiver
+            android:name=".widget.PinReceiver"
+            android:exported="false" />
+
+        <receiver
+            android:name=".widget.ClockSmallWidget"
+            android:exported="false"
+            android:label="@string/widget_clock_small">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_clock_small" />
+        </receiver>
+        <receiver
+            android:name=".widget.ClockWideWidget"
+            android:exported="false"
+            android:label="@string/widget_clock_wide">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_clock_wide" />
+        </receiver>
+        <receiver
+            android:name=".widget.ClockLargeWidget"
+            android:exported="false"
+            android:label="@string/widget_clock_large">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_clock_large" />
+        </receiver>
+        <receiver
+            android:name=".widget.ClockStripWidget"
+            android:exported="false"
+            android:label="@string/widget_clock_strip">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_clock_strip" />
+        </receiver>
+        <receiver
+            android:name=".widget.CalendarSmallWidget"
+            android:exported="false"
+            android:label="@string/widget_calendar_small">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_calendar_small" />
+        </receiver>
+        <receiver
+            android:name=".widget.CalendarWideWidget"
+            android:exported="false"
+            android:label="@string/widget_calendar_wide">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_calendar_wide" />
+        </receiver>
+        <receiver
+            android:name=".widget.CalendarLargeWidget"
+            android:exported="false"
+            android:label="@string/widget_calendar_large">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_calendar_large" />
+        </receiver>
+        <receiver
+            android:name=".widget.TextSmallWidget"
+            android:exported="false"
+            android:label="@string/widget_text_small">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_text_small" />
+        </receiver>
+        <receiver
+            android:name=".widget.TextWideWidget"
+            android:exported="false"
+            android:label="@string/widget_text_wide">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_text_wide" />
+        </receiver>
+        <receiver
+            android:name=".widget.TextLargeWidget"
+            android:exported="false"
+            android:label="@string/widget_text_large">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_text_large" />
+        </receiver>
+        <receiver
+            android:name=".widget.TextStripWidget"
+            android:exported="false"
+            android:label="@string/widget_text_strip">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_text_strip" />
+        </receiver>
+        <receiver
+            android:name=".widget.ShapeSmallWidget"
+            android:exported="false"
+            android:label="@string/widget_shape_small">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_shape_small" />
+        </receiver>
+        <receiver
+            android:name=".widget.ShapeWideWidget"
+            android:exported="false"
+            android:label="@string/widget_shape_wide">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_shape_wide" />
+        </receiver>
+        <receiver
+            android:name=".widget.ShapeLargeWidget"
+            android:exported="false"
+            android:label="@string/widget_shape_large">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_shape_large" />
+        </receiver>
+        <receiver
+            android:name=".widget.BatterySmallWidget"
+            android:exported="false"
+            android:label="@string/widget_battery_small">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_battery_small" />
+        </receiver>
+        <receiver
+            android:name=".widget.BatteryWideWidget"
+            android:exported="false"
+            android:label="@string/widget_battery_wide">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_battery_wide" />
+        </receiver>
+        <receiver
+            android:name=".widget.CountdownSmallWidget"
+            android:exported="false"
+            android:label="@string/widget_countdown_small">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_countdown_small" />
+        </receiver>
+        <receiver
+            android:name=".widget.CountdownWideWidget"
+            android:exported="false"
+            android:label="@string/widget_countdown_wide">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_countdown_wide" />
+        </receiver>
+    </application>
+</manifest>

@@ -1,0 +1,27 @@
+<resources>
+    <string name="app_name">Widgeon</string>
+    <string name="desc_clock">ساعت</string>
+    <string name="widget_clock_small">ساعت ۲×۲</string>
+    <string name="widget_clock_wide">ساعت ۴×۲</string>
+    <string name="widget_clock_large">ساعت ۴×۴</string>
+    <string name="widget_clock_strip">ساعت ۴×۱</string>
+    <string name="desc_calendar">تقویم</string>
+    <string name="widget_calendar_small">تقویم ۲×۲</string>
+    <string name="widget_calendar_wide">تقویم ۴×۲</string>
+    <string name="widget_calendar_large">تقویم ۴×۴</string>
+    <string name="desc_text">متن و شعر</string>
+    <string name="widget_text_small">متن و شعر ۲×۲</string>
+    <string name="widget_text_wide">متن و شعر ۴×۲</string>
+    <string name="widget_text_large">متن و شعر ۴×۴</string>
+    <string name="widget_text_strip">متن و شعر ۴×۱</string>
+    <string name="desc_shape">اشکال</string>
+    <string name="widget_shape_small">اشکال ۲×۲</string>
+    <string name="widget_shape_wide">اشکال ۴×۲</string>
+    <string name="widget_shape_large">اشکال ۴×۴</string>
+    <string name="desc_battery">باتری</string>
+    <string name="widget_battery_small">باتری ۲×۲</string>
+    <string name="widget_battery_wide">باتری ۴×۲</string>
+    <string name="desc_countdown">روزشمار</string>
+    <string name="widget_countdown_small">روزشمار ۲×۲</string>
+    <string name="widget_countdown_wide">روزشمار ۴×۲</string>
+</resources>
