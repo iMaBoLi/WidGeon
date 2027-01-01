@@ -65,10 +65,10 @@ class MainActivity : ComponentActivity() {
 }
 
 private enum class Tab(val title: String, @DrawableRes val icon: Int) {
-    GALLERY("ویجت‌ها", R.drawable.ic_widgets),
-    MINE("ویجت‌های من", R.drawable.ic_home),
-    FONTS("فونت‌ها", R.drawable.ic_fonts),
-    SETTINGS("تنظیمات", R.drawable.ic_settings),
+    GALLERY("Widgets", R.drawable.ic_widgets),
+    MINE("My widgets", R.drawable.ic_home),
+    FONTS("Fonts", R.drawable.ic_fonts),
+    SETTINGS("Settings", R.drawable.ic_settings),
 }
 
 @Composable
@@ -112,8 +112,8 @@ private fun ComponentActivity.WidgeonApp(settings: AppSettings) {
                     (fadeIn(tween(260)) + scaleIn(tween(260), initialScale = 0.9f)) togetherWith
                         (fadeOut(tween(160)) + scaleOut(tween(160), targetScale = 1.04f))
                 } else {
-                    // Right to left: later tabs enter from the left.
-                    val direction = if (targetState.first.ordinal > initialState.first.ordinal) -1 else 1
+                    // Later tabs enter from the right.
+                    val direction = if (targetState.first.ordinal > initialState.first.ordinal) 1 else -1
                     (slideInHorizontally(tween(280)) { direction * it / 5 } + fadeIn(tween(280))) togetherWith
                         (slideOutHorizontally(tween(180)) { -direction * it / 5 } + fadeOut(tween(180)))
                 }
@@ -127,14 +127,14 @@ private fun ComponentActivity.WidgeonApp(settings: AppSettings) {
                     initial = settings.newStyle(design),
                     sizes = kinds.map { it.size },
                     fixedSize = kinds.first().size,
-                    actionLabel = "افزودن به صفحه اصلی",
+                    actionLabel = "Add to home screen",
                     onBack = { editing = null },
                     onDone = { style, size ->
                         val kind = kinds.first { it.size == size }
                         if (!Pinning.pin(this@WidgeonApp, kind, style)) {
-                            val how = if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) "در این نسخه اندروید" else "در این لانچر"
+                            val how = if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) "On this Android version" else "With this launcher"
                             scope.launch {
-                                snackbar.showSnackbar("$how انگشتتان را روی صفحه اصلی نگه دارید و از «ویجت‌ها» Widgeon را انتخاب کنید.")
+                                snackbar.showSnackbar("$how, long-press the home screen, open Widgets and choose Widgeon.")
                             }
                         }
                     },

@@ -20,9 +20,9 @@ class AppSettings private constructor(context: Context) {
 
     private var themeState by mutableStateOf(prefs.getString("theme", "drake")!!)
     private var motionState by mutableStateOf(prefs.getBoolean("motion", true))
-    private var digitsState by mutableStateOf(prefs.getBoolean("faDigits", true))
+    private var digitsState by mutableStateOf(prefs.getBoolean("faDigits", false))
     private var h24State by mutableStateOf(prefs.getBoolean("h24", true))
-    private var jalaliState by mutableStateOf(prefs.getBoolean("jalali", true))
+    private var jalaliState by mutableStateOf(prefs.getBoolean("jalali", false))
     private var fontState by mutableStateOf(prefs.getString("font", "")!!)
 
     var theme: String
@@ -60,8 +60,8 @@ class AppSettings private constructor(context: Context) {
     fun newStyle(design: Design): WidgetStyle {
         val index = Designs.all.indexOf(design).coerceAtLeast(0)
         val rotation = listOf(
-            "vazirmatn", "lalezar", "marhey", "cairo", "rakkas", "changa", "lemonada",
-            "elmessiri", "reemkufi", "baloobhaijaan2", "katibeh", "alexandria",
+            "poppins", "bebasneue", "playfairdisplay", "righteous", "comfortaa", "orbitron",
+            "lobster", "fredoka", "oswald", "caveat", "audiowide", "dmserifdisplay",
         )
         return WidgetStyle(
             designId = design.id,

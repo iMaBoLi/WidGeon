@@ -48,7 +48,7 @@ fun MyWidgetsScreen(settings: AppSettings, onBrowse: () -> Unit) {
 
     Column(Modifier.fillMaxSize()) {
         Text(
-            "ویجت‌های من",
+            "My widgets",
             style = MaterialTheme.typography.headlineLarge,
             modifier = Modifier.padding(horizontal = 20.dp, vertical = 8.dp),
         )
@@ -58,17 +58,17 @@ fun MyWidgetsScreen(settings: AppSettings, onBrowse: () -> Unit) {
                 horizontalAlignment = Alignment.CenterHorizontally,
                 modifier = Modifier.fillMaxSize().padding(32.dp),
             ) {
-                Text("هنوز ویجتی روی صفحه اصلی ندارید.", style = MaterialTheme.typography.bodyLarge)
+                Text("No widgets on your home screen yet.", style = MaterialTheme.typography.bodyLarge)
                 Button(onClick = onBrowse, modifier = Modifier.padding(top = 16.dp).heightIn(min = 48.dp)) {
-                    Text("انتخاب ویجت")
+                    Text("Choose a widget")
                 }
             }
         } else {
             LazyColumn(contentPadding = PaddingValues(20.dp), verticalArrangement = Arrangement.spacedBy(20.dp)) {
                 items(widgets, key = { it.first }) { (id, kind, style) ->
-                    val title = "${Designs.get(style.designId).title}، ${kind.size.label}"
+                    val title = "${Designs.get(style.designId).title}, ${kind.size.label}"
                     Column(
-                        Modifier.fillMaxWidth().bouncyClick("ویرایش $title") {
+                        Modifier.fillMaxWidth().bouncyClick("Edit $title") {
                             context.startActivity(
                                 Intent(context, ConfigActivity::class.java)
                                     .putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, id),

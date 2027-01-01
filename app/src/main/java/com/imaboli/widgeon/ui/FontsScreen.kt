@@ -25,7 +25,6 @@ import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.imaboli.widgeon.core.localizeDigits
 import com.imaboli.widgeon.fonts.FontCatalog
 import com.imaboli.widgeon.fonts.FontGroup
 
@@ -36,12 +35,12 @@ fun FontsScreen(settings: AppSettings) {
 
     Column(Modifier.fillMaxSize()) {
         Text(
-            "${FontCatalog.all.size.toString().localizeDigits(true)} فونت",
+            "${FontCatalog.all.size} fonts",
             style = MaterialTheme.typography.headlineLarge,
             modifier = Modifier.padding(horizontal = 20.dp, vertical = 8.dp),
         )
         Text(
-            "روی هر فونت بزنید تا پیش‌فرض ویجت‌های جدید شود.",
+            "Tap a font to make it the default for new widgets.",
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.padding(horizontal = 20.dp),
@@ -70,7 +69,7 @@ fun FontsScreen(settings: AppSettings) {
                 ) {
                     Column(Modifier.padding(16.dp)) {
                         Text(
-                            if (font.group.persian) "پرنده بر آب آرام گرفت ۱۲:۳۴" else "Still water, 12:34",
+                            "Still water, 12:34",
                             style = MaterialTheme.typography.bodyLarge.copy(
                                 fontFamily = rememberFontFamily(context, font.id),
                                 fontSize = 26.sp,
@@ -78,7 +77,7 @@ fun FontsScreen(settings: AppSettings) {
                             ),
                         )
                         Text(
-                            if (isDefault) "${font.label}، پیش‌فرض" else font.label,
+                            if (isDefault) "${font.label}, default" else font.label,
                             style = MaterialTheme.typography.labelMedium,
                         )
                     }

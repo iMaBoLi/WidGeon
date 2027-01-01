@@ -50,7 +50,7 @@ fun GalleryScreen(settings: AppSettings, onOpen: (Design) -> Unit) {
 
     Column(Modifier.fillMaxSize()) {
         Text(
-            "ویجت‌ها",
+            "Widgets",
             style = MaterialTheme.typography.headlineLarge,
             modifier = Modifier.padding(horizontal = 20.dp, vertical = 8.dp),
         )
@@ -76,14 +76,14 @@ fun GalleryScreen(settings: AppSettings, onOpen: (Design) -> Unit) {
                     WidgetPreview(
                         settings.newStyle(first),
                         WidgetSize.WIDE,
-                        Modifier.fillMaxWidth().settleIn(0, intro).bouncyClick("شخصی‌سازی ${first.title}") { onOpen(first) },
+                        Modifier.fillMaxWidth().settleIn(0, intro).bouncyClick("Customize ${first.title}") { onOpen(first) },
                         first.title,
                     )
                 }
                 itemsIndexed(designs, key = { _, design -> design.id }) { index, design ->
                     Column(
                         horizontalAlignment = Alignment.CenterHorizontally,
-                        modifier = Modifier.settleIn(index + 1, intro).bouncyClick("شخصی‌سازی ${design.title}") { onOpen(design) },
+                        modifier = Modifier.settleIn(index + 1, intro).bouncyClick("Customize ${design.title}") { onOpen(design) },
                     ) {
                         WidgetPreview(settings.newStyle(design), WidgetSize.SMALL, Modifier.fillMaxWidth())
                         Text(

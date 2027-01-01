@@ -72,7 +72,7 @@ private fun animated(color: Int, animate: Boolean): Color {
     return value
 }
 
-/** App themes are built from the same palettes as the widgets. Always laid out right to left. */
+/** App themes are built from the same palettes as the widgets. The English UI is always laid out left to right. */
 @Composable
 fun WidgeonTheme(settings: AppSettings, content: @Composable () -> Unit) {
     val dark = isSystemInDarkTheme()
@@ -123,7 +123,7 @@ fun WidgeonTheme(settings: AppSettings, content: @Composable () -> Unit) {
         (activity as? ComponentActivity)?.enableEdgeToEdge(bars, bars)
     }
 
-    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl, LocalAnimate provides animate) {
+    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr, LocalAnimate provides animate) {
         MaterialTheme(colorScheme = scheme, typography = rememberTypography(), content = content)
     }
 }

@@ -46,7 +46,7 @@ class ConfigActivity : ComponentActivity() {
                         initial = initial,
                         sizes = emptyList(),
                         fixedSize = kind.size,
-                        actionLabel = "ذخیره ویجت",
+                        actionLabel = "Save widget",
                         onBack = { finish() },
                         onDone = { style, _ ->
                             StyleStore.save(this, id, style)

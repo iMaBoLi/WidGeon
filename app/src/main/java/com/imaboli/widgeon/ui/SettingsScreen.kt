@@ -42,10 +42,10 @@ fun SettingsScreen(settings: AppSettings) {
         verticalArrangement = Arrangement.spacedBy(12.dp),
         modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp, vertical = 8.dp),
     ) {
-        Text("تنظیمات", style = MaterialTheme.typography.headlineLarge)
-        Text("پوسته برنامه", style = MaterialTheme.typography.titleMedium)
+        Text("Settings", style = MaterialTheme.typography.headlineLarge)
+        Text("App theme", style = MaterialTheme.typography.titleMedium)
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            ThemeSwatch("خودکار", Color(0xFF0B2027), Color(0xFFF5F8F9), settings.theme == SYSTEM_THEME) {
+            ThemeSwatch("Auto", Color(0xFF0B2027), Color(0xFFF5F8F9), settings.theme == SYSTEM_THEME) {
                 settings.theme = SYSTEM_THEME
             }
             Palettes.all.forEach {
@@ -55,16 +55,16 @@ fun SettingsScreen(settings: AppSettings) {
             }
         }
 
-        Text("حرکت و نمایش", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 12.dp))
-        Toggle("پویانمایی‌ها", settings.motion) { settings.motion = it }
-        Text("پیش‌فرض ویجت‌های جدید", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 12.dp))
-        Toggle("اعداد فارسی", settings.persianDigits) { settings.persianDigits = it }
-        Toggle("ساعت ۲۴ ساعته", settings.use24h) { settings.use24h = it }
-        Toggle("تقویم شمسی", settings.jalali) { settings.jalali = it }
+        Text("Motion and display", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 12.dp))
+        Toggle("Animations", settings.motion) { settings.motion = it }
+        Text("Defaults for new widgets", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 12.dp))
+        Toggle("Persian digits", settings.persianDigits) { settings.persianDigits = it }
+        Toggle("24-hour clock", settings.use24h) { settings.use24h = it }
+        Toggle("Persian (Jalali) calendar", settings.jalali) { settings.jalali = it }
 
-        Text("اگر ساعت ویجت عقب می‌ماند", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 12.dp))
+        Text("If widget clocks fall behind", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 12.dp))
         Text(
-            "بعضی گوشی‌ها برنامه‌ها را در پس‌زمینه متوقف می‌کنند. در تنظیمات برنامه، محدودیت باتری را بردارید و اگر گزینه «شروع خودکار» دارید روشنش کنید.",
+            "Some phones stop apps in the background. In the app settings, remove the battery restriction and turn on Autostart if your phone has it.",
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -74,13 +74,13 @@ fun SettingsScreen(settings: AppSettings) {
                 context.startActivity(page)
             },
             modifier = Modifier.heightIn(min = 48.dp),
-        ) { Text("باز کردن تنظیمات برنامه") }
+        ) { Text("Open app settings") }
         OutlinedButton(onClick = { WidgetUpdater.updateAll(context) }, modifier = Modifier.heightIn(min = 48.dp)) {
-            Text("به‌روزرسانی همه ویجت‌ها")
+            Text("Refresh all widgets")
         }
 
         Text(
-            "Widgeon نسخه ${BuildConfig.VERSION_NAME}",
+            "Widgeon version ${BuildConfig.VERSION_NAME}",
             style = MaterialTheme.typography.bodySmall,
             textAlign = TextAlign.Center,
             modifier = Modifier.fillMaxWidth().padding(vertical = 24.dp),

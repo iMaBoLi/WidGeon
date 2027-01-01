@@ -88,7 +88,7 @@ fun EditorScreen(
 
     Column(modifier.fillMaxSize().imePadding()) {
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(horizontal = 8.dp)) {
-            IconButton(onClick = onBack) { Icon(painterResource(R.drawable.ic_back), "بازگشت") }
+            IconButton(onClick = onBack) { Icon(painterResource(R.drawable.ic_back), "Back") }
             Text(design.title, style = MaterialTheme.typography.headlineSmall)
         }
         Box(
@@ -104,7 +104,7 @@ fun EditorScreen(
                 WidgetSize.LARGE -> Modifier.size(204.dp)
                 else -> Modifier.fillMaxWidth().heightIn(max = 204.dp)
             }
-            WidgetPreview(style, size, width, "پیش‌نمایش ${design.title}")
+            WidgetPreview(style, size, width, "${design.title} preview")
         }
 
         Column(
@@ -112,7 +112,7 @@ fun EditorScreen(
             modifier = Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 20.dp),
         ) {
             if (sizes.size > 1) {
-                Section("اندازه") {
+                Section("Size") {
                     LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         items(sizes) {
                             FilterChip(selected = it == size, onClick = { size = it }, label = { Text(it.label) })
@@ -120,7 +120,7 @@ fun EditorScreen(
                     }
                 }
             }
-            Section("طرح") {
+            Section("Design") {
                 LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     items(Designs.of(design.topic)) {
                         FilterChip(
@@ -135,15 +135,15 @@ fun EditorScreen(
                 OutlinedTextField(
                     value = style.text,
                     onValueChange = { update(style.copy(text = it.take(120))) },
-                    label = { Text(if (design.topic == Topic.COUNTDOWN) "نام مناسبت (مثلاً تا تولدم)" else "متن دلخواه") },
-                    supportingText = { Text("خالی بماند، متن پیشنهادی نمایش داده می‌شود") },
+                    label = { Text(if (design.topic == Topic.COUNTDOWN) "Occasion (e.g. until my birthday)" else "Your text") },
+                    supportingText = { Text("Leave empty to show the suggested text") },
                     modifier = Modifier.fillMaxWidth(),
                 )
             }
             if (design.topic == Topic.COUNTDOWN) DateButton(style, update)
-            Section("رنگ") { PaletteRow(style.paletteId) { update(style.copy(paletteId = it)) } }
-            Section("فونت") { FontPicker(style, update) }
-            Section("شکل زمینه") {
+            Section("Color") { PaletteRow(style.paletteId) { update(style.copy(paletteId = it)) } }
+            Section("Font") { FontPicker(style, update) }
+            Section("Background shape") {
                 LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     items(BackShape.values().toList()) {
                         FilterChip(selected = it == style.shape, onClick = { update(style.copy(shape = it)) }, label = { Text(it.title) })
@@ -151,19 +151,19 @@ fun EditorScreen(
                 }
             }
             if (style.shape != BackShape.NONE) {
-                Section("غلظت زمینه") {
+                Section("Background opacity") {
                     Slider(
                         value = style.opacity,
                         onValueChange = { update(style.copy(opacity = it)) },
                         valueRange = 0.2f..1f,
-                        modifier = Modifier.semantics { contentDescription = "غلظت زمینه" },
+                        modifier = Modifier.semantics { contentDescription = "Background opacity" },
                     )
                 }
             }
-            Toggle("اعداد فارسی", style.persianDigits) { update(style.copy(persianDigits = it)) }
-            if (design.topic == Topic.CLOCK) Toggle("ساعت ۲۴ ساعته", style.use24h) { update(style.copy(use24h = it)) }
+            Toggle("Persian digits", style.persianDigits) { update(style.copy(persianDigits = it)) }
+            if (design.topic == Topic.CLOCK) Toggle("24-hour clock", style.use24h) { update(style.copy(use24h = it)) }
             if (design.topic == Topic.CLOCK || design.topic == Topic.CALENDAR) {
-                Toggle("تقویم شمسی", style.jalali) { update(style.copy(jalali = it)) }
+                Toggle("Persian (Jalali) calendar", style.jalali) { update(style.copy(jalali = it)) }
             }
         }
 
@@ -241,7 +241,7 @@ private fun FontPicker(style: WidgetStyle, update: (WidgetStyle) -> Unit) {
                 ) {
                     Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.padding(12.dp)) {
                         Text(
-                            if (font.group.persian) "سلام ۱۲" else "Ag 12",
+                            "Ag 12",
                             style = MaterialTheme.typography.titleLarge.copy(fontFamily = rememberFontFamily(context, font.id)),
                         )
                         Text(font.label, style = MaterialTheme.typography.labelSmall)
@@ -267,6 +267,6 @@ private fun DateButton(style: WidgetStyle, update: (WidgetStyle) -> Unit) {
             ).show()
         },
     ) {
-        Text(if (style.targetMillis > 0) "تغییر تاریخ مناسبت" else "انتخاب تاریخ مناسبت (پیش‌فرض: نوروز)")
+        Text(if (style.targetMillis > 0) "Change the date" else "Pick a date (default: Nowruz)")
     }
 }
