@@ -3,10 +3,10 @@ package com.imaboli.widgeon.widget
 import com.imaboli.widgeon.render.Topic
 
 enum class WidgetSize(val widthDp: Int, val heightDp: Int, val label: String) {
-    SMALL(110, 110, "۲×۲"),
-    WIDE(250, 110, "۴×۲"),
-    LARGE(250, 250, "۴×۴"),
-    STRIP(320, 80, "۴×۱"),
+    SMALL(110, 110, "2×2"),
+    WIDE(250, 110, "4×2"),
+    LARGE(250, 250, "4×4"),
+    STRIP(320, 80, "4×1"),
 }
 
 class WidgetKind(val provider: Class<out WidgetProvider>, val topic: Topic, val size: WidgetSize) {

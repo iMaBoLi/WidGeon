@@ -46,7 +46,7 @@ object WidgetUpdater {
 
         val views = RemoteViews(context.packageName, R.layout.widget_image)
         views.setImageViewBitmap(R.id.widget_image, bitmap)
-        views.setContentDescription(R.id.widget_image, Designs.get(style.designId).let { "${it.topic.title}، ${it.title}" })
+        views.setContentDescription(R.id.widget_image, Designs.get(style.designId).let { "${it.topic.title}, ${it.title}" })
 
         val edit = Intent(context, ConfigActivity::class.java)
             .putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, id)
