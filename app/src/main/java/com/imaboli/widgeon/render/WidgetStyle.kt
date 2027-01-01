@@ -12,6 +12,23 @@ enum class BackShape(val title: String) {
     NONE("No background"),
 }
 
+enum class BackPattern(val title: String) {
+    NONE("Plain"),
+    DOTS("Dots"),
+    STRIPES("Stripes"),
+    GRID("Grid"),
+    GLOW("Glow"),
+}
+
+/** What happens when a placed widget is tapped. */
+enum class TapAction(val title: String) {
+    EDIT("Edit widget"),
+    REFRESH("Refresh"),
+    ALARMS("Alarms"),
+    CALENDAR("Calendar"),
+    BATTERY("Battery usage"),
+}
+
 /** Everything the user can customise on one widget. */
 data class WidgetStyle(
     val designId: String,
@@ -24,6 +41,17 @@ data class WidgetStyle(
     val jalali: Boolean = false,
     val text: String = "",
     val targetMillis: Long = 0L,
+    /** Colour overrides; zero keeps the palette's colour. */
+    val inkColor: Int = 0,
+    val accentColor: Int = 0,
+    val contentScale: Float = 1f,
+    val textShadow: Boolean = false,
+    val border: Boolean = false,
+    val pattern: BackPattern = BackPattern.NONE,
+    /** File name of a background photo in the app's storage, or empty. */
+    val photo: String = "",
+    val photoDim: Float = 0.35f,
+    val tap: TapAction = TapAction.EDIT,
 ) {
     fun toJson(): String = JSONObject()
         .put("design", designId)
@@ -36,6 +64,15 @@ data class WidgetStyle(
         .put("jalali", jalali)
         .put("text", text)
         .put("target", targetMillis)
+        .put("ink", inkColor)
+        .put("accent", accentColor)
+        .put("scale", contentScale.toDouble())
+        .put("shadow", textShadow)
+        .put("border", border)
+        .put("pattern", pattern.name)
+        .put("photo", photo)
+        .put("dim", photoDim.toDouble())
+        .put("tap", tap.name)
         .toString()
 
     companion object {
@@ -52,6 +89,15 @@ data class WidgetStyle(
                 jalali = o.optBoolean("jalali", false),
                 text = o.optString("text", ""),
                 targetMillis = o.optLong("target", 0L),
+                inkColor = o.optInt("ink", 0),
+                accentColor = o.optInt("accent", 0),
+                contentScale = o.optDouble("scale", 1.0).toFloat(),
+                textShadow = o.optBoolean("shadow", false),
+                border = o.optBoolean("border", false),
+                pattern = BackPattern.values().firstOrNull { it.name == o.optString("pattern") } ?: BackPattern.NONE,
+                photo = o.optString("photo", ""),
+                photoDim = o.optDouble("dim", 0.35).toFloat(),
+                tap = TapAction.values().firstOrNull { it.name == o.optString("tap") } ?: TapAction.EDIT,
             )
         }.getOrNull()
     }

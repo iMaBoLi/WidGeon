@@ -83,6 +83,7 @@ class Scene(
         textSize = size
         this.color = color
         textAlign = Paint.Align.CENTER
+        if (this@Scene.style.textShadow) setShadowLayer(size * 0.14f, 0f, size * 0.07f, 0x99000000.toInt())
     }
 
     /**

@@ -6,10 +6,12 @@ import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.content.res.Configuration
+import android.provider.AlarmClock
 import android.widget.RemoteViews
 import com.imaboli.widgeon.R
 import com.imaboli.widgeon.render.Designs
 import com.imaboli.widgeon.render.Renderer
+import com.imaboli.widgeon.render.TapAction
 import com.imaboli.widgeon.render.WidgetStyle
 import com.imaboli.widgeon.ui.ConfigActivity
 
@@ -48,13 +50,27 @@ object WidgetUpdater {
         views.setImageViewBitmap(R.id.widget_image, bitmap)
         views.setContentDescription(R.id.widget_image, Designs.get(style.designId).let { "${it.topic.title}, ${it.title}" })
 
-        val edit = Intent(context, ConfigActivity::class.java)
-            .putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, id)
-            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
-        views.setOnClickPendingIntent(
-            R.id.widget_image,
-            PendingIntent.getActivity(context, id, edit, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE),
-        )
+        views.setOnClickPendingIntent(R.id.widget_image, tapIntent(context, id, style.tap))
         manager.updateAppWidget(id, views)
+    }
+
+    private fun tapIntent(context: Context, id: Int, action: TapAction): PendingIntent {
+        val flags = PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+        if (action == TapAction.REFRESH) {
+            val tick = Intent(context, TickReceiver::class.java).setAction(TickScheduler.ACTION_TICK)
+            return PendingIntent.getBroadcast(context, 1, tick, flags)
+        }
+        val target = when (action) {
+            TapAction.ALARMS -> Intent(AlarmClock.ACTION_SHOW_ALARMS)
+            TapAction.CALENDAR -> Intent.makeMainSelectorActivity(Intent.ACTION_MAIN, Intent.CATEGORY_APP_CALENDAR)
+            TapAction.BATTERY -> Intent(Intent.ACTION_POWER_USAGE_SUMMARY)
+            else -> null
+        }?.takeIf { it.resolveActivity(context.packageManager) != null }
+        // A phone without that app still opens the editor.
+        val intent = target ?: Intent(context, ConfigActivity::class.java)
+            .putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, id)
+        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+        // The action is part of the request code, so a changed action never reuses the old intent.
+        return PendingIntent.getActivity(context, id * 10 + action.ordinal, intent, flags)
     }
 }

@@ -8,6 +8,7 @@ import android.graphics.Canvas
 import android.graphics.LinearGradient
 import android.graphics.Paint
 import android.graphics.Path
+import android.graphics.RadialGradient
 import android.graphics.RectF
 import android.graphics.Shader
 import android.os.BatteryManager
@@ -26,7 +27,7 @@ object Renderer {
         val h = (height * shrink).toInt().coerceAtLeast(1)
         val bitmap = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
         val canvas = Canvas(bitmap)
-        val palette = Palettes.get(style.paletteId)
+        val palette = paletteOf(style)
         val path = backgroundPath(style.shape, w.toFloat(), h.toFloat())
 
         if (style.shape != BackShape.NONE) {
@@ -34,6 +35,11 @@ object Renderer {
             paint.shader = LinearGradient(0f, 0f, w.toFloat(), h.toFloat(), palette.start, palette.end, Shader.TileMode.CLAMP)
             paint.alpha = (style.opacity * 255).toInt()
             canvas.drawPath(path, paint)
+            canvas.save()
+            canvas.clipPath(path)
+            drawPhoto(context, canvas, style, palette, w, h)
+            drawPattern(canvas, style, palette, w.toFloat(), h.toFloat())
+            canvas.restore()
         }
 
         // A circle background leaves less room, so the design is drawn in the inscribed area.
@@ -47,10 +53,93 @@ object Renderer {
             sceneW = side
             sceneH = side
         }
+        canvas.scale(style.contentScale, style.contentScale, sceneW / 2f, sceneH / 2f)
         val scene = Scene(canvas, sceneW, sceneH, style, palette, Typefaces.get(context, style.fontId), data)
         Designs.get(style.designId).draw(scene)
         canvas.restore()
+        if (style.border) {
+            // Half of the stroke falls outside the shape and is clipped away.
+            canvas.save()
+            canvas.clipPath(path)
+            val stroke = Paint(Paint.ANTI_ALIAS_FLAG)
+            stroke.style = Paint.Style.STROKE
+            stroke.strokeWidth = min(w, h) * 0.05f
+            stroke.color = palette.accent
+            canvas.drawPath(path, stroke)
+            canvas.restore()
+        }
         return bitmap
+    }
+
+    private fun paletteOf(style: WidgetStyle): Palette {
+        var palette = Palettes.get(style.paletteId)
+        if (style.inkColor != 0) {
+            palette = palette.copy(ink = style.inkColor, soft = (style.inkColor and 0x00FFFFFF) or (0xC8 shl 24))
+        }
+        if (style.accentColor != 0) palette = palette.copy(accent = style.accentColor)
+        return palette
+    }
+
+    /** The user's photo, cropped to fill, with a veil of the palette colour so text stays readable. */
+    private fun drawPhoto(context: Context, canvas: Canvas, style: WidgetStyle, palette: Palette, w: Int, h: Int) {
+        val photo = Photos.load(context, style.photo, maxOf(w, h)) ?: return
+        val scale = maxOf(w.toFloat() / photo.width, h.toFloat() / photo.height)
+        val left = (w - photo.width * scale) / 2f
+        val top = (h - photo.height * scale) / 2f
+        val paint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
+        paint.alpha = (style.opacity * 255).toInt()
+        canvas.drawBitmap(photo, null, RectF(left, top, left + photo.width * scale, top + photo.height * scale), paint)
+        val veil = Paint()
+        veil.color = (palette.start and 0x00FFFFFF) or ((style.photoDim * style.opacity * 255).toInt() shl 24)
+        canvas.drawRect(0f, 0f, w.toFloat(), h.toFloat(), veil)
+    }
+
+    private fun drawPattern(canvas: Canvas, style: WidgetStyle, palette: Palette, w: Float, h: Float) {
+        if (style.pattern == BackPattern.NONE) return
+        val paint = Paint(Paint.ANTI_ALIAS_FLAG)
+        paint.color = (palette.ink and 0x00FFFFFF) or (0x1E shl 24)
+        val u = min(w, h)
+        val step = u * 0.11f
+        paint.strokeWidth = u * 0.012f
+        when (style.pattern) {
+            BackPattern.DOTS -> {
+                var y = step / 2
+                while (y < h) {
+                    var x = step / 2
+                    while (x < w) {
+                        canvas.drawCircle(x, y, u * 0.014f, paint)
+                        x += step
+                    }
+                    y += step
+                }
+            }
+            BackPattern.STRIPES -> {
+                paint.strokeWidth = step * 0.3f
+                var x = -h
+                while (x < w) {
+                    canvas.drawLine(x, h, x + h, 0f, paint)
+                    x += step
+                }
+            }
+            BackPattern.GRID -> {
+                var x = step
+                while (x < w) {
+                    canvas.drawLine(x, 0f, x, h, paint)
+                    x += step
+                }
+                var y = step
+                while (y < h) {
+                    canvas.drawLine(0f, y, w, y, paint)
+                    y += step
+                }
+            }
+            BackPattern.GLOW -> {
+                val accent = palette.accent and 0x00FFFFFF
+                paint.shader = RadialGradient(w * 0.85f, 0f, u * 0.95f, accent or (0x66 shl 24), accent, Shader.TileMode.CLAMP)
+                canvas.drawRect(0f, 0f, w, h, paint)
+            }
+            BackPattern.NONE -> Unit
+        }
     }
 
     private fun backgroundPath(shape: BackShape, w: Float, h: Float): Path {

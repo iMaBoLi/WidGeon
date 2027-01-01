@@ -1,6 +1,23 @@
 package com.imaboli.widgeon.ui
 
 import android.app.DatePickerDialog
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.Dispatchers
+import com.imaboli.widgeon.render.TapAction
+import com.imaboli.widgeon.render.Photos
+import com.imaboli.widgeon.render.Design
+import com.imaboli.widgeon.render.BackPattern
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.remember
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.ScrollState
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.activity.result.PickVisualMediaRequest
+import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.spring
@@ -20,7 +37,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
@@ -101,75 +117,224 @@ fun EditorScreen(
                 WidgetSize.LARGE -> Modifier.size(204.dp)
                 else -> Modifier.fillMaxWidth().heightIn(max = 204.dp)
             }
-            WidgetPreview(style, size, width.popOnChange(listOf(style.designId, style.paletteId, style.fontId, style.shape, size)), "${design.title} preview")
+            WidgetPreview(style, size, width.popOnChange(listOf(style.designId, style.paletteId, style.fontId, style.shape, style.pattern, size)), "${design.title} preview")
         }
 
+        var tab by rememberSaveable { mutableStateOf(EditorTab.DESIGN) }
+        LazyRow(
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            contentPadding = PaddingValues(horizontal = 20.dp),
+            modifier = Modifier.padding(bottom = 8.dp),
+        ) {
+            items(EditorTab.values().toList()) { PillChip(it.title, it == tab) { tab = it } }
+        }
         Column(
             verticalArrangement = Arrangement.spacedBy(12.dp),
-            modifier = Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 20.dp),
+            // A new scroll state per tab, so every tab opens at its top.
+            modifier = Modifier.weight(1f).verticalScroll(remember(tab) { ScrollState(0) }).padding(horizontal = 20.dp),
         ) {
-            if (sizes.size > 1) {
-                Section("Size") {
-                    LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        items(sizes) {
-                            PillChip(it.label, it == size) { size = it }
-                        }
-                    }
-                }
-            }
-            Section("Design") {
-                LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    items(Designs.of(design.topic)) {
-                        PillChip(it.title, it.id == design.id) { update(style.copy(designId = it.id)) }
-                    }
-                }
-            }
-            if (design.topic == Topic.TEXT || design.topic == Topic.SHAPE || design.topic == Topic.COUNTDOWN || design.topic == Topic.GREETING) {
-                OutlinedTextField(
-                    value = style.text,
-                    onValueChange = { update(style.copy(text = it.take(120))) },
-                    shape = TileShape,
-                    label = {
-                        Text(
-                            when (design.topic) {
-                                Topic.COUNTDOWN -> "Occasion (e.g. until my birthday)"
-                                Topic.GREETING -> "Your name"
-                                else -> "Your text"
-                            },
-                        )
-                    },
-                    supportingText = { Text("Leave empty to show the suggested text") },
-                    modifier = Modifier.fillMaxWidth(),
-                )
-            }
-            if (design.topic == Topic.COUNTDOWN) DateButton(style, update)
-            Section("Color") { PaletteRow(style.paletteId) { update(style.copy(paletteId = it)) } }
-            Section("Font") { FontPicker(style, update) }
-            Section("Background shape") {
-                LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    items(BackShape.values().toList()) {
-                        PillChip(it.title, it == style.shape) { update(style.copy(shape = it)) }
-                    }
-                }
-            }
-            if (style.shape != BackShape.NONE) {
-                Section("Background opacity") {
-                    Slider(
-                        value = style.opacity,
-                        onValueChange = { update(style.copy(opacity = it)) },
-                        valueRange = 0.2f..1f,
-                        modifier = Modifier.semantics { contentDescription = "Background opacity" },
-                    )
-                }
-            }
-            Toggle("Persian digits", style.persianDigits) { update(style.copy(persianDigits = it)) }
-            if (design.topic in listOf(Topic.CLOCK, Topic.WORLD, Topic.DEVICE, Topic.GREETING)) Toggle("24-hour clock", style.use24h) { update(style.copy(use24h = it)) }
-            if (design.topic in listOf(Topic.CLOCK, Topic.CALENDAR, Topic.PROGRESS, Topic.GREETING)) {
-                Toggle("Persian (Jalali) calendar", style.jalali) { update(style.copy(jalali = it)) }
+            when (tab) {
+                EditorTab.DESIGN -> DesignTab(design, style, sizes, size, { size = it }, update)
+                EditorTab.COLORS -> ColorsTab(style, update)
+                EditorTab.TEXT -> TextTab(design, style, update)
+                EditorTab.BACKGROUND -> BackgroundTab(style, update)
+                EditorTab.ACTIONS -> ActionsTab(design, style, update)
             }
         }
 
         PrimaryButton(actionLabel, Modifier.fillMaxWidth().padding(20.dp)) { onDone(style, size) }
+    }
+}
+
+private enum class EditorTab(val title: String) {
+    DESIGN("Design"),
+    COLORS("Colors"),
+    TEXT("Text"),
+    BACKGROUND("Background"),
+    ACTIONS("Tap and more"),
+}
+
+@Composable
+private fun DesignTab(
+    design: Design,
+    style: WidgetStyle,
+    sizes: List<WidgetSize>,
+    size: WidgetSize,
+    onSize: (WidgetSize) -> Unit,
+    update: (WidgetStyle) -> Unit,
+) {
+    if (sizes.size > 1) {
+        Section("Size") {
+            LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                items(sizes) { PillChip(it.label, it == size) { onSize(it) } }
+            }
+        }
+    }
+    Section("Design") {
+        LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            items(Designs.of(design.topic)) {
+                PillChip(it.title, it.id == design.id) { update(style.copy(designId = it.id)) }
+            }
+        }
+    }
+    Section("Content size") {
+        Slider(
+            value = style.contentScale,
+            onValueChange = { update(style.copy(contentScale = it)) },
+            valueRange = 0.7f..1.15f,
+            modifier = Modifier.semantics { contentDescription = "Content size" },
+        )
+    }
+    if (design.topic == Topic.COUNTDOWN) DateButton(style, update)
+}
+
+@Composable
+private fun ColorsTab(style: WidgetStyle, update: (WidgetStyle) -> Unit) {
+    Section("Palette") {
+        PaletteRow(style.paletteId) { update(style.copy(paletteId = it, inkColor = 0, accentColor = 0)) }
+    }
+    Section("Text color") { ColorRow(style.inkColor) { update(style.copy(inkColor = it)) } }
+    Section("Highlight color") { ColorRow(style.accentColor) { update(style.copy(accentColor = it)) } }
+}
+
+@Composable
+private fun TextTab(design: Design, style: WidgetStyle, update: (WidgetStyle) -> Unit) {
+    if (design.topic == Topic.TEXT || design.topic == Topic.SHAPE || design.topic == Topic.COUNTDOWN || design.topic == Topic.GREETING) {
+        OutlinedTextField(
+            value = style.text,
+            onValueChange = { update(style.copy(text = it.take(120))) },
+            shape = TileShape,
+            label = {
+                Text(
+                    when (design.topic) {
+                        Topic.COUNTDOWN -> "Occasion (e.g. until my birthday)"
+                        Topic.GREETING -> "Your name"
+                        else -> "Your text"
+                    },
+                )
+            },
+            supportingText = { Text("Leave empty to show the suggested text") },
+            modifier = Modifier.fillMaxWidth(),
+        )
+    }
+    Section("Font") { FontPicker(style, update) }
+    Toggle("Text shadow", style.textShadow) { update(style.copy(textShadow = it)) }
+    Toggle("Persian digits", style.persianDigits) { update(style.copy(persianDigits = it)) }
+}
+
+@Composable
+private fun BackgroundTab(style: WidgetStyle, update: (WidgetStyle) -> Unit) {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    var failed by remember { mutableStateOf(false) }
+    val latest by rememberUpdatedState(style)
+    val picker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
+        if (uri != null) {
+            scope.launch {
+                val name = withContext(Dispatchers.IO) { Photos.save(context, uri) }
+                failed = name == null
+                if (name != null) {
+                    val shape = if (latest.shape == BackShape.NONE) BackShape.ROUNDED else latest.shape
+                    update(latest.copy(photo = name, shape = shape))
+                }
+            }
+        }
+    }
+    Section("Shape") {
+        LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            items(BackShape.values().toList()) {
+                PillChip(it.title, it == style.shape) { update(style.copy(shape = it)) }
+            }
+        }
+    }
+    SecondaryButton(if (style.photo.isEmpty()) "Use a photo" else "Change photo", Modifier.fillMaxWidth()) {
+        picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+    }
+    if (failed) Text("That image could not be opened. Pick another one.", color = MaterialTheme.colorScheme.error)
+    if (style.photo.isNotEmpty()) {
+        Section("Photo dimming") {
+            Slider(
+                value = style.photoDim,
+                onValueChange = { update(style.copy(photoDim = it)) },
+                valueRange = 0f..0.8f,
+                modifier = Modifier.semantics { contentDescription = "Photo dimming" },
+            )
+        }
+        SecondaryButton("Remove photo", Modifier.fillMaxWidth()) { update(style.copy(photo = "")) }
+    }
+    if (style.shape != BackShape.NONE) {
+        Section("Pattern") {
+            LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                items(BackPattern.values().toList()) {
+                    PillChip(it.title, it == style.pattern) { update(style.copy(pattern = it)) }
+                }
+            }
+        }
+        Section("Opacity") {
+            Slider(
+                value = style.opacity,
+                onValueChange = { update(style.copy(opacity = it)) },
+                valueRange = 0.2f..1f,
+                modifier = Modifier.semantics { contentDescription = "Background opacity" },
+            )
+        }
+    }
+    Toggle("Border", style.border) { update(style.copy(border = it)) }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun ActionsTab(design: Design, style: WidgetStyle, update: (WidgetStyle) -> Unit) {
+    Section("When tapped on the home screen") {
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            TapAction.values().forEach { PillChip(it.title, it == style.tap) { update(style.copy(tap = it)) } }
+        }
+        if (style.tap != TapAction.EDIT) {
+            Text(
+                "To edit it later, long-press the widget or open My widgets.",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+    }
+    if (design.topic in listOf(Topic.CLOCK, Topic.WORLD, Topic.DEVICE, Topic.GREETING)) {
+        Toggle("24-hour clock", style.use24h) { update(style.copy(use24h = it)) }
+    }
+    if (design.topic in listOf(Topic.CLOCK, Topic.CALENDAR, Topic.PROGRESS, Topic.GREETING)) {
+        Toggle("Persian (Jalali) calendar", style.jalali) { update(style.copy(jalali = it)) }
+    }
+    SecondaryButton("Reset look", Modifier.fillMaxWidth()) {
+        update(WidgetStyle(designId = style.designId, text = style.text, targetMillis = style.targetMillis))
+    }
+}
+
+/** "Palette" keeps the palette's own colour; the swatches override it. */
+@Composable
+private fun ColorRow(selectedColor: Int, onPick: (Int) -> Unit) {
+    val colors = listOf(
+        "White" to 0xFFFFFFFF, "Black" to 0xFF101014, "Gold" to 0xFFFFC94D, "Orange" to 0xFFFF8A4C,
+        "Red" to 0xFFFF5C6C, "Pink" to 0xFFFF7AC8, "Purple" to 0xFFB79CFF, "Blue" to 0xFF5CB8FF,
+        "Cyan" to 0xFF6FFFF3, "Green" to 0xFF8CE86B,
+    )
+    LazyRow(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
+        item { PillChip("Palette", selectedColor == 0) { onPick(0) } }
+        items(colors) { (name, value) ->
+            val argb = value.toInt()
+            val isSelected = argb == selectedColor
+            Box(
+                Modifier
+                    .size(48.dp)
+                    .clip(CircleShape)
+                    .background(Color(argb))
+                    .border(
+                        if (isSelected) 4.dp else 1.dp,
+                        if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline,
+                        CircleShape,
+                    )
+                    .bouncyClick { onPick(argb) }
+                    .semantics { contentDescription = name; selected = isSelected },
+            )
+        }
     }
 }
 
